@@ -8,8 +8,7 @@ public class Transaction {
     private String returnDate;
     private String status;
 
-    public Transaction(String transactionID, BorrowRequest request,
-                       String transactionDate) {
+    public Transaction(String transactionID, BorrowRequest request, String transactionDate) {
         this.transactionID = transactionID;
         this.request = request;
         this.transactionDate = transactionDate;
@@ -33,12 +32,12 @@ public class Transaction {
         return returnDate;
     }
 
-    public String getStatus() {
-        return status;
-    }
-
     public void setReturnDate(String returnDate) {
         this.returnDate = returnDate;
+    }
+
+    public String getStatus() {
+        return status;
     }
 
     public void setStatus(String status) {
