@@ -1,11 +1,12 @@
 package LabManagementSystem;
 
+import java.awt.*;
+import java.awt.geom.*;
+import java.util.*;
+import java.util.List;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-import java.util.*;
-import java.util.List;
 
 /**
  * GUI entry point for the Chemistry Laboratory Equipment Management System.
@@ -234,7 +235,7 @@ private JLabel lowStockValue;
         return panel;
     }
 
-    // Clean software-style welcome screen with a laboratory inventory preview.
+    // Welcome / role screen background with faint chemistry-themed details.
     private class WelcomeBackgroundPanel extends JPanel {
         WelcomeBackgroundPanel() {
             setLayout(new BorderLayout());
@@ -254,13 +255,208 @@ private JLabel lowStockValue;
                     w, h, new Color(157, 190, 209)));
             g.fillRect(0, 0, w, h);
 
-            // Quiet, low-contrast background shapes keep the screen from feeling empty.
+            // Soft background circles
             g.setColor(new Color(255, 255, 255, 34));
             g.fillOval(w - 390, -150, 520, 520);
             g.fillOval(-180, h - 250, 430, 430);
             g.setColor(new Color(47, 88, 116, 18));
             g.fillOval(w - 250, h - 180, 340, 340);
+
+            // Faint honeycomb (benzene-style rings), bottom-left
+            g.setStroke(new BasicStroke(1.5f));
+            g.setColor(new Color(47, 88, 116, 30));
+            double r = 38;
+            double hx = Math.sqrt(3) * r;
+            double bx = w * 0.04;
+            double by = h - 60;
+            drawHexagon(g, bx, by, r);
+            drawHexagon(g, bx + hx, by, r);
+            drawHexagon(g, bx + hx / 2, by - 1.5 * r, r);
+            drawHexagon(g, bx + hx * 1.5, by - 1.5 * r, r);
+
+            // Faint molecule chain, bottom-right
+            double[][] atoms = {
+                    {w - 270, h - 70}, {w - 225, h - 98},
+                    {w - 175, h - 72}, {w - 130, h - 100}
+            };
+            g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.setColor(new Color(47, 88, 116, 45));
+            for (int i = 0; i < atoms.length - 1; i++) {
+                g.draw(new Line2D.Double(atoms[i][0], atoms[i][1],
+                        atoms[i + 1][0], atoms[i + 1][1]));
+            }
+            for (double[] a : atoms) {
+                g.setColor(new Color(255, 255, 255, 90));
+                g.fill(new Ellipse2D.Double(a[0] - 7, a[1] - 7, 14, 14));
+                g.setColor(new Color(47, 88, 116, 60));
+                g.draw(new Ellipse2D.Double(a[0] - 7, a[1] - 7, 14, 14));
+            }
+
             g.dispose();
+        }
+    }
+
+    // Pointy-top hexagon outline
+    private void drawHexagon(Graphics2D g, double cx, double cy, double r) {
+        Path2D hex = new Path2D.Double();
+        for (int i = 0; i < 6; i++) {
+            double angle = Math.toRadians(60 * i - 90);
+            double x = cx + r * Math.cos(angle);
+            double y = cy + r * Math.sin(angle);
+            if (i == 0) hex.moveTo(x, y);
+            else hex.lineTo(x, y);
+        }
+        hex.closePath();
+        g.draw(hex);
+    }
+
+    // Draws a glass vessel with liquid inside it
+    private void drawVessel(Graphics2D g, Shape vessel, double liquidTop,
+                            double bottom, Color liquidTopColor, Color liquidBottomColor) {
+        g.setColor(new Color(255, 255, 255, 95));
+        g.fill(vessel);
+
+        Shape oldClip = g.getClip();
+        g.clip(vessel);
+        g.setPaint(new GradientPaint(0, (float) liquidTop, liquidTopColor,
+                0, (float) bottom, liquidBottomColor));
+        g.fill(new Rectangle2D.Double(0, liquidTop, 4000, bottom - liquidTop + 50));
+        g.setColor(new Color(255, 255, 255, 150));
+        g.setStroke(new BasicStroke(1.5f));
+        g.draw(new Line2D.Double(0, liquidTop, 4000, liquidTop));
+        g.setClip(oldClip);
+
+        g.setColor(new Color(36, 74, 98, 200));
+        g.setStroke(new BasicStroke(2.4f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.draw(vessel);
+    }
+
+    // Laboratory glassware illustration for the welcome screen
+    private class LabIllustrationPanel extends JPanel {
+        LabIllustrationPanel() {
+            setOpaque(false);
+        }
+
+        @Override
+        protected void paintComponent(Graphics graphics) {
+            super.paintComponent(graphics);
+            Graphics2D g = (Graphics2D) graphics.create();
+            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+
+            int w = getWidth();
+            int h = getHeight();
+            double u = Math.min(w, h) / 130.0;
+            double cx = w / 2.0;
+            double cy = h / 2.0 + 6 * u;
+
+            // Soft circular backdrop and thin ring
+            g.setColor(new Color(255, 255, 255, 70));
+            g.fill(new Ellipse2D.Double(cx - 45 * u, cy - 45 * u, 90 * u, 90 * u));
+            g.setColor(new Color(255, 255, 255, 110));
+            g.setStroke(new BasicStroke(1.5f));
+            g.draw(new Ellipse2D.Double(cx - 53 * u, cy - 53 * u, 106 * u, 106 * u));
+
+            double top = cy - 38 * u;
+            double base = top + 72 * u;
+
+            // Shelf line
+            g.setColor(new Color(36, 74, 98, 90));
+            g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.draw(new Line2D.Double(cx - 50 * u, base + 2 * u, cx + 50 * u, base + 2 * u));
+
+            // Erlenmeyer flask
+            Path2D flask = new Path2D.Double();
+            flask.moveTo(cx - 7 * u, top);
+            flask.lineTo(cx - 7 * u, top + 24 * u);
+            flask.lineTo(cx - 28 * u, top + 64 * u);
+            flask.quadTo(cx - 30 * u, top + 72 * u, cx - 22 * u, top + 72 * u);
+            flask.lineTo(cx + 22 * u, top + 72 * u);
+            flask.quadTo(cx + 30 * u, top + 72 * u, cx + 28 * u, top + 64 * u);
+            flask.lineTo(cx + 7 * u, top + 24 * u);
+            flask.lineTo(cx + 7 * u, top);
+            flask.closePath();
+            drawVessel(g, flask, top + 48 * u, base,
+                    new Color(110, 196, 186, 215), new Color(46, 117, 140, 235));
+
+            // Flask lip
+            g.setColor(new Color(255, 255, 255, 200));
+            g.fill(new RoundRectangle2D.Double(cx - 9 * u, top - 2 * u, 18 * u, 4 * u, 2 * u, 2 * u));
+            g.setColor(new Color(36, 74, 98, 200));
+            g.setStroke(new BasicStroke(2.2f));
+            g.draw(new RoundRectangle2D.Double(cx - 9 * u, top - 2 * u, 18 * u, 4 * u, 2 * u, 2 * u));
+
+            // Glass highlight
+            g.setColor(new Color(255, 255, 255, 140));
+            g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.draw(new Line2D.Double(cx - 4.5 * u, top + 4 * u, cx - 4.5 * u, top + 20 * u));
+
+            // Bubbles inside the liquid
+            bubble(g, cx - 9 * u, top + 62 * u, 2.2 * u);
+            bubble(g, cx + 7 * u, top + 57 * u, 1.5 * u);
+            bubble(g, cx + 13 * u, top + 65 * u, 1.1 * u);
+            bubble(g, cx - 1 * u, top + 67 * u, 1.3 * u);
+
+            // Vapor above the flask
+            bubble(g, cx + 3 * u, top - 8 * u, 1.7 * u);
+            bubble(g, cx - 3 * u, top - 15 * u, 1.2 * u);
+            bubble(g, cx + 4 * u, top - 22 * u, 0.9 * u);
+
+            // Beaker
+            double bkx = cx + 26 * u;
+            double bkw = 22 * u;
+            double bkh = 28 * u;
+            double bky = base - bkh;
+            Path2D beaker = new Path2D.Double();
+            beaker.moveTo(bkx - 1 * u, bky);
+            beaker.lineTo(bkx, base - 2 * u);
+            beaker.quadTo(bkx, base, bkx + 2 * u, base);
+            beaker.lineTo(bkx + bkw - 2 * u, base);
+            beaker.quadTo(bkx + bkw, base, bkx + bkw, base - 2 * u);
+            beaker.lineTo(bkx + bkw + 1 * u, bky);
+            drawVessel(g, beaker, bky + 12 * u, base,
+                    new Color(150, 198, 230, 200), new Color(88, 140, 190, 225));
+            g.setColor(new Color(36, 74, 98, 150));
+            g.setStroke(new BasicStroke(1.5f));
+            for (int i = 0; i < 3; i++) {
+                double my = bky + (6 + i * 7) * u;
+                g.draw(new Line2D.Double(bkx + bkw - 6 * u, my, bkx + bkw - 1.5 * u, my));
+            }
+
+            // Two test tubes
+            double tw = 6 * u;
+            double th = 40 * u;
+            double ty = base - th;
+            double t1x = cx - 44 * u;
+            double t2x = cx - 35 * u;
+            drawVessel(g, testTube(t1x, ty, tw, th), ty + 16 * u, base,
+                    new Color(240, 196, 110, 215), new Color(212, 150, 70, 235));
+            drawVessel(g, testTube(t2x, ty + 6 * u, tw, th - 6 * u), ty + 22 * u, base,
+                    new Color(120, 205, 192, 215), new Color(60, 140, 150, 235));
+
+            // Floating benzene-style rings
+            g.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.setColor(new Color(47, 88, 116, 120));
+            drawHexagon(g, cx + 38 * u, cy - 40 * u, 7 * u);
+            g.draw(new Ellipse2D.Double(cx + 38 * u - 3.8 * u, cy - 40 * u - 3.8 * u, 7.6 * u, 7.6 * u));
+            g.setColor(new Color(47, 88, 116, 85));
+            drawHexagon(g, cx - 42 * u, cy - 26 * u, 4.2 * u);
+
+            g.dispose();
+        }
+
+        private Shape testTube(double x, double y, double wd, double ht) {
+            Area tube = new Area(new Rectangle2D.Double(x, y, wd, ht - wd / 2));
+            tube.add(new Area(new Ellipse2D.Double(x, y + ht - wd, wd, wd)));
+            return tube;
+        }
+
+        private void bubble(Graphics2D g, double x, double y, double r) {
+            g.setColor(new Color(255, 255, 255, 120));
+            g.fill(new Ellipse2D.Double(x - r, y - r, r * 2, r * 2));
+            g.setColor(new Color(36, 74, 98, 90));
+            g.setStroke(new BasicStroke(1.2f));
+            g.draw(new Ellipse2D.Double(x - r, y - r, r * 2, r * 2));
         }
     }
 
@@ -268,14 +464,14 @@ private JLabel lowStockValue;
         WelcomeBackgroundPanel panel = new WelcomeBackgroundPanel();
         panel.setBorder(new EmptyBorder(18, 28, 18, 28));
 
-        // Application header.
+        // Application header
         JPanel header = new JPanel(new BorderLayout());
         header.setOpaque(false);
 
         JPanel brand = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 4));
         brand.setOpaque(false);
 
-        JLabel logo = new JLabel("⚗");
+        JLabel logo = new JLabel("\u2697");
         logo.setFont(new Font("SansSerif", Font.PLAIN, 27));
         logo.setForeground(new Color(31, 68, 94));
 
@@ -292,20 +488,12 @@ private JLabel lowStockValue;
         version.setForeground(new Color(74, 105, 125));
         header.add(version, BorderLayout.EAST);
 
-        // Main content: product introduction on the left, software preview on the right.
-        JPanel main = new JPanel(new GridBagLayout());
-        main.setOpaque(false);
-
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridy = 0;
-        gbc.weighty = 1;
-        gbc.fill = GridBagConstraints.BOTH;
-        gbc.insets = new Insets(18, 0, 18, 0);
-
+        // LEFT: introduction text, vertically centered in its column
         JPanel intro = new JPanel();
         intro.setOpaque(false);
         intro.setLayout(new BoxLayout(intro, BoxLayout.Y_AXIS));
-        intro.setBorder(new EmptyBorder(25, 18, 25, 30));
+        intro.setPreferredSize(new Dimension(400, 480));
+        intro.setMinimumSize(new Dimension(360, 320));
 
         JLabel eyebrow = new JLabel("WELCOME");
         eyebrow.setFont(new Font("SansSerif", Font.BOLD, 13));
@@ -315,7 +503,7 @@ private JLabel lowStockValue;
         JLabel title1 = new JLabel("Chemistry Laboratory");
         JLabel title2 = new JLabel("Equipment");
         JLabel title3 = new JLabel("Management System");
-        Font titleFont = new Font("SansSerif", Font.BOLD, 30);
+        Font titleFont = new Font("SansSerif", Font.BOLD, 34);
         for (JLabel label : new JLabel[]{title1, title2, title3}) {
             label.setFont(titleFont);
             label.setForeground(new Color(29, 57, 78));
@@ -329,12 +517,18 @@ private JLabel lowStockValue;
         description.setForeground(new Color(69, 96, 114));
         description.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel featureLine = new JLabel("INVENTORY  •  BORROWING  •  TRANSACTIONS");
+        JPanel accent = new JPanel();
+        accent.setBackground(new Color(52, 111, 145));
+        accent.setPreferredSize(new Dimension(56, 4));
+        accent.setMaximumSize(new Dimension(56, 4));
+        accent.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel featureLine = new JLabel("INVENTORY  \u2022  BORROWING  \u2022  TRANSACTIONS");
         featureLine.setFont(new Font("SansSerif", Font.BOLD, 10));
         featureLine.setForeground(new Color(63, 112, 139));
         featureLine.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JButton continueButton = button("GET STARTED   →");
+        JButton continueButton = button("GET STARTED   \u2192");
         continueButton.setFont(new Font("SansSerif", Font.BOLD, 14));
         continueButton.setBackground(new Color(35, 76, 105));
         continueButton.setForeground(Color.WHITE);
@@ -343,132 +537,63 @@ private JLabel lowStockValue;
         continueButton.setAlignmentX(Component.LEFT_ALIGNMENT);
         continueButton.addActionListener(e -> showScreen("ROLE"));
 
+        intro.add(Box.createVerticalGlue());
         intro.add(eyebrow);
-        intro.add(Box.createVerticalStrut(20));
+        intro.add(Box.createVerticalStrut(16));
         intro.add(title1);
         intro.add(title2);
         intro.add(title3);
-        intro.add(Box.createVerticalStrut(19));
+        intro.add(Box.createVerticalStrut(20));
         intro.add(description);
-        intro.add(Box.createVerticalStrut(19));
+        intro.add(Box.createVerticalStrut(22));
+        intro.add(accent);
+        intro.add(Box.createVerticalStrut(16));
         intro.add(featureLine);
-        intro.add(Box.createVerticalStrut(30));
+        intro.add(Box.createVerticalStrut(28));
         intro.add(continueButton);
         intro.add(Box.createVerticalGlue());
 
-        // Decorative dashboard preview. It is only a visual sample, not live data.
-        JPanel preview = new JPanel(new BorderLayout(0, 12));
-        preview.setBackground(new Color(246, 250, 252));
-        preview.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(255, 255, 255, 210), 1),
-                new EmptyBorder(18, 18, 18, 18)));
+        // RIGHT: laboratory illustration
+        LabIllustrationPanel illustration = new LabIllustrationPanel();
+        illustration.setPreferredSize(new Dimension(480, 480));
+        illustration.setMinimumSize(new Dimension(320, 320));
 
-        JPanel previewTop = new JPanel(new BorderLayout());
-        previewTop.setOpaque(false);
-        JLabel previewTitle = new JLabel("Inventory Overview");
-        previewTitle.setFont(new Font("SansSerif", Font.BOLD, 17));
-        previewTitle.setForeground(new Color(34, 61, 81));
-        JLabel previewTag = new JLabel("SYSTEM PREVIEW");
-        previewTag.setFont(new Font("SansSerif", Font.BOLD, 9));
-        previewTag.setForeground(new Color(75, 124, 151));
-        previewTop.add(previewTitle, BorderLayout.WEST);
-        previewTop.add(previewTag, BorderLayout.EAST);
-        preview.add(previewTop, BorderLayout.NORTH);
+        // Text + illustration form ONE block with a fixed, small gap,
+        // and that block is centered, so the spacing is even on every side.
+        JPanel cluster = new JPanel(new GridBagLayout());
+        cluster.setOpaque(false);
 
-        JPanel dashboardBody = new JPanel();
-        dashboardBody.setOpaque(false);
-        dashboardBody.setLayout(new BoxLayout(dashboardBody, BoxLayout.Y_AXIS));
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridy = 0;
+        c.weightx = 0;
+        c.weighty = 1;
+        c.fill = GridBagConstraints.BOTH;
 
-        JPanel stats = new JPanel(new GridLayout(1, 3, 9, 0));
-        stats.setOpaque(false);
-        stats.add(createWelcomeStat("TOTAL ITEMS", "128", new Color(57, 111, 143)));
-        stats.add(createWelcomeStat("AVAILABLE", "96", new Color(64, 133, 123)));
-        stats.add(createWelcomeStat("BORROWED", "32", new Color(178, 133, 75)));
+        c.gridx = 0;
+        c.insets = new Insets(0, 0, 0, 40);
+        cluster.add(intro, c);
 
-        JPanel tableCard = new JPanel(new BorderLayout(0, 8));
-        tableCard.setBackground(Color.WHITE);
-        tableCard.setBorder(new EmptyBorder(13, 13, 13, 13));
+        c.gridx = 1;
+        c.insets = new Insets(0, 0, 0, 0);
+        cluster.add(illustration, c);
 
-        JLabel tableTitle = new JLabel("Equipment Records");
-        tableTitle.setFont(new Font("SansSerif", Font.BOLD, 12));
-        tableTitle.setForeground(new Color(43, 68, 86));
-        tableCard.add(tableTitle, BorderLayout.NORTH);
-
-        String[] columns = {"EQUIPMENT", "CATEGORY", "AVAILABLE"};
-        Object[][] rows = {
-            {"Beaker", "Glassware", "24"},
-            {"Microscope", "Optical", "8"},
-            {"Test Tube", "Glassware", "40"},
-            {"Graduated Cylinder", "Measuring", "12"}
-        };
-        JTable sampleTable = new JTable(new DefaultTableModel(rows, columns) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        });
-        sampleTable.setFont(new Font("SansSerif", Font.PLAIN, 11));
-        sampleTable.setForeground(new Color(48, 68, 83));
-        sampleTable.setRowHeight(29);
-        sampleTable.setShowVerticalLines(false);
-        sampleTable.setGridColor(new Color(225, 234, 239));
-        sampleTable.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 9));
-        sampleTable.getTableHeader().setForeground(new Color(76, 101, 117));
-        sampleTable.getTableHeader().setBackground(new Color(237, 244, 247));
-        sampleTable.getTableHeader().setReorderingAllowed(false);
-        JScrollPane tableScroll = new JScrollPane(sampleTable);
-        tableScroll.setBorder(BorderFactory.createLineBorder(new Color(225, 234, 239)));
-        tableScroll.getViewport().setBackground(Color.WHITE);
-        tableCard.add(tableScroll, BorderLayout.CENTER);
-
-        dashboardBody.add(stats);
-        dashboardBody.add(Box.createVerticalStrut(13));
-        dashboardBody.add(tableCard);
-        preview.add(dashboardBody, BorderLayout.CENTER);
-
-        gbc.gridx = 0;
-        gbc.weightx = 1.05;
-        main.add(intro, gbc);
-
-        gbc.gridx = 1;
-        gbc.weightx = 1.0;
-        gbc.insets = new Insets(18, 12, 18, 4);
-        main.add(preview, gbc);
+        JPanel main = new JPanel(new GridBagLayout());
+        main.setOpaque(false);
+        main.add(cluster, new GridBagConstraints());
 
         JPanel footer = new JPanel(new BorderLayout());
         footer.setOpaque(false);
         JLabel footerText = new JLabel(
-                "CHEMISTRY LABORATORY EQUIPMENT MANAGEMENT SYSTEM");
+                "CHEMISTRY LABORATORY EQUIPMENT MANAGEMENT SYSTEM",
+                SwingConstants.CENTER);
         footerText.setFont(new Font("SansSerif", Font.BOLD, 9));
         footerText.setForeground(new Color(73, 103, 121));
-        footer.add(footerText, BorderLayout.WEST);
+        footer.add(footerText, BorderLayout.CENTER);
 
         panel.add(header, BorderLayout.NORTH);
         panel.add(main, BorderLayout.CENTER);
         panel.add(footer, BorderLayout.SOUTH);
         return panel;
-    }
-
-    private JPanel createWelcomeStat(String heading, String value, Color accent) {
-        JPanel card = new JPanel();
-        card.setBackground(Color.WHITE);
-        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-        card.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 3, 0, 0, accent),
-                new EmptyBorder(10, 10, 10, 8)));
-
-        JLabel headingLabel = new JLabel(heading);
-        headingLabel.setFont(new Font("SansSerif", Font.BOLD, 9));
-        headingLabel.setForeground(new Color(111, 132, 145));
-
-        JLabel valueLabel = new JLabel(value);
-        valueLabel.setFont(new Font("SansSerif", Font.BOLD, 23));
-        valueLabel.setForeground(new Color(37, 66, 86));
-
-        card.add(headingLabel);
-        card.add(Box.createVerticalStrut(5));
-        card.add(valueLabel);
-        return card;
     }
 
     private JPanel createRoleScreen() {
@@ -2170,6 +2295,3 @@ private JPanel personnelActionCard(
         });
     }
 }
-
-
-
