@@ -5,8 +5,7 @@ import java.util.*;
 import java.nio.charset.StandardCharsets;
 
 public class FileManager {
-
-	private static final String EQUIPMENT_FILE = "equipment.csv";
+    private static final String EQUIPMENT_FILE = "equipment.csv";
 	private static final String REQUEST_FILE = "requests.csv";
 	private static final String TRANSACTION_FILE = "transactions.csv";
 	private static final String EQUIPMENT_VERSION_FILE = "equipment_v2.marker";
@@ -16,13 +15,11 @@ public class FileManager {
 		try (PrintWriter writer = new PrintWriter(new FileWriter(EQUIPMENT_FILE))) {
 
 			for (Equipment equipment : manager.getAllEquipment()) {
-
 				writer.println(csvField(equipment.getEquipmentID()) + "," + csvField(equipment.getName()) + ","
 						+ csvField(equipment.getCategory()) + "," + csvField(equipment.getDescription()) + ","
-						+ equipment.getTotalQuantity() + "," + equipment.getAvailableQuantity() + ","
-						+ equipment.getBorrowedQuantity() + "," + equipment.getDamagedQuantity());
+						+ equipment.getTotalQuantity() + "," + equipment.getAvailableQuantity() + ","					
+					    + equipment.getBorrowedQuantity() + "," + equipment.getDamagedQuantity());
 			}
-
 		} catch (IOException e) {
 			System.out.println("Error saving equipment records.");
 		}
