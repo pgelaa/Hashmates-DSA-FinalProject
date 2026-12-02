@@ -317,9 +317,7 @@ public void loadEquipment(EquipmentManager manager) {
 		}
 	}
 
-	// SAVE EQUIPMENT NAME ALONG WITH THE EXISTING ITEM INFORMATION
 	private String serializeItem(BorrowRequestItem item) {
-
 		String equipmentName = item.getEquipmentName() == null ? ""
 				: Base64.getEncoder().encodeToString(item.getEquipmentName().getBytes(StandardCharsets.UTF_8));
 
@@ -328,7 +326,6 @@ public void loadEquipment(EquipmentManager manager) {
 				+ (item.getRejectionReason() == null ? "" : item.getRejectionReason()) + "|" + equipmentName;
 	}
 
-	// LOAD BOTH OLD AND NEW ITEM RECORD FORMATS
 	private BorrowRequestItem deserializeItem(String itemData) {
 
 		String[] parts = itemData.split(":", 4);
