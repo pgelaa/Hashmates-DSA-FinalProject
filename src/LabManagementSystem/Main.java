@@ -1468,7 +1468,6 @@ private void refreshPersonnelDashboard() {
     int fullyBorrowed = 0;
     int lowStock = 0;
 
-    // EQUIPMENT AVAILABILITY
     for (Equipment eq : equipmentManager.getAllEquipment()) {
 
         int available = eq.getAvailableQuantity();
@@ -1508,8 +1507,7 @@ private void refreshPersonnelDashboard() {
             });
         }
     }
-
-    // CURRENTLY BORROWED EQUIPMENT
+    
     for (Transaction transaction : transactionManager.getAllTransactions()) {
 
         if (!"Borrowed".equalsIgnoreCase(transaction.getStatus())) {
