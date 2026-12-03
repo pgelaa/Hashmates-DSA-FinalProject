@@ -8,12 +8,6 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * GUI entry point for the Chemistry Laboratory Equipment Management System.
- *
- * Keep the existing model/manager classes and FileManager from the project.
- * Run this class instead of the old console-based Main class.
- */
 public class Main extends JFrame {
 
     private static final String USERNAME = "admin";
@@ -29,25 +23,22 @@ public class Main extends JFrame {
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel mainPanel = new JPanel(cardLayout);
 
-    // Colors matched to the proposed UI design:
-    // deep navy navigation/buttons, muted blue panels, pale cyan backgrounds.
     private final Color NAVY = new Color(43, 62, 86);
     private final Color BLUE = new Color(126, 153, 184);
-    private final Color PALE_BLUE = new Color(194, 222, 233); // slightly deeper cool blue
+    private final Color PALE_BLUE = new Color(194, 222, 233);
     private final Color TEXT = new Color(35, 45, 58);
     private final Color SELECTED_BLUE = new Color(43, 62, 86);
 
     private String currentStudentName = "";
     private String currentStudentID = "";
 
-    // PERSONNEL DASHBOARD DATA
-private DefaultTableModel pendingDashboardModel;
-private DefaultTableModel borrowedDashboardModel;
-private DefaultTableModel recentDashboardModel;
+    private DefaultTableModel pendingDashboardModel;
+    private DefaultTableModel borrowedDashboardModel;
+    private DefaultTableModel recentDashboardModel;
 
-private JLabel availableUnitsValue;
-private JLabel fullyBorrowedValue;
-private JLabel lowStockValue;
+    private JLabel availableUnitsValue;
+    private JLabel fullyBorrowedValue;
+    private JLabel lowStockValue;
 
     public Main() {
         UIManager.put("ComboBox.selectionBackground", NAVY);
@@ -101,12 +92,12 @@ private JLabel lowStockValue;
     }
 
     private void showScreen(String name) {
-    cardLayout.show(mainPanel, name);
+        cardLayout.show(mainPanel, name);
 
-    if ("PERSONNEL".equals(name)) {
-        refreshPersonnelDashboard();
+        if ("PERSONNEL".equals(name)) {
+            refreshPersonnelDashboard();
+        }
     }
-}
 
     private JPanel pagePanel() {
         JPanel panel = new JPanel(new BorderLayout(15, 15));
@@ -204,7 +195,6 @@ private JLabel lowStockValue;
         table.setFont(new Font("SansSerif", Font.PLAIN, 12));
         table.setRowHeight(27);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        // Strong selection contrast: selected rows become navy with white text.
         table.setSelectionBackground(SELECTED_BLUE);
         table.setSelectionForeground(Color.WHITE);
         table.setGridColor(new Color(190, 202, 214));
@@ -235,7 +225,6 @@ private JLabel lowStockValue;
         return panel;
     }
 
-    // Welcome / role screen background with faint chemistry-themed details.
     private class WelcomeBackgroundPanel extends JPanel {
         WelcomeBackgroundPanel() {
             setLayout(new BorderLayout());
@@ -255,14 +244,12 @@ private JLabel lowStockValue;
                     w, h, new Color(157, 190, 209)));
             g.fillRect(0, 0, w, h);
 
-            // Soft background circles
             g.setColor(new Color(255, 255, 255, 34));
             g.fillOval(w - 390, -150, 520, 520);
             g.fillOval(-180, h - 250, 430, 430);
             g.setColor(new Color(47, 88, 116, 18));
             g.fillOval(w - 250, h - 180, 340, 340);
 
-            // Faint honeycomb (benzene-style rings), bottom-left
             g.setStroke(new BasicStroke(1.5f));
             g.setColor(new Color(47, 88, 116, 30));
             double r = 38;
@@ -274,7 +261,6 @@ private JLabel lowStockValue;
             drawHexagon(g, bx + hx / 2, by - 1.5 * r, r);
             drawHexagon(g, bx + hx * 1.5, by - 1.5 * r, r);
 
-            // Faint molecule chain, bottom-right
             double[][] atoms = {
                     {w - 270, h - 70}, {w - 225, h - 98},
                     {w - 175, h - 72}, {w - 130, h - 100}
@@ -296,7 +282,6 @@ private JLabel lowStockValue;
         }
     }
 
-    // Pointy-top hexagon outline
     private void drawHexagon(Graphics2D g, double cx, double cy, double r) {
         Path2D hex = new Path2D.Double();
         for (int i = 0; i < 6; i++) {
@@ -310,7 +295,6 @@ private JLabel lowStockValue;
         g.draw(hex);
     }
 
-    // Draws a glass vessel with liquid inside it
     private void drawVessel(Graphics2D g, Shape vessel, double liquidTop,
                             double bottom, Color liquidTopColor, Color liquidBottomColor) {
         g.setColor(new Color(255, 255, 255, 95));
@@ -331,7 +315,6 @@ private JLabel lowStockValue;
         g.draw(vessel);
     }
 
-    // Laboratory glassware illustration for the welcome screen
     private class LabIllustrationPanel extends JPanel {
         LabIllustrationPanel() {
             setOpaque(false);
@@ -350,7 +333,6 @@ private JLabel lowStockValue;
             double cx = w / 2.0;
             double cy = h / 2.0 + 6 * u;
 
-            // Soft circular backdrop and thin ring
             g.setColor(new Color(255, 255, 255, 70));
             g.fill(new Ellipse2D.Double(cx - 45 * u, cy - 45 * u, 90 * u, 90 * u));
             g.setColor(new Color(255, 255, 255, 110));
@@ -360,12 +342,10 @@ private JLabel lowStockValue;
             double top = cy - 38 * u;
             double base = top + 72 * u;
 
-            // Shelf line
             g.setColor(new Color(36, 74, 98, 90));
             g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             g.draw(new Line2D.Double(cx - 50 * u, base + 2 * u, cx + 50 * u, base + 2 * u));
 
-            // Erlenmeyer flask
             Path2D flask = new Path2D.Double();
             flask.moveTo(cx - 7 * u, top);
             flask.lineTo(cx - 7 * u, top + 24 * u);
@@ -379,30 +359,25 @@ private JLabel lowStockValue;
             drawVessel(g, flask, top + 48 * u, base,
                     new Color(110, 196, 186, 215), new Color(46, 117, 140, 235));
 
-            // Flask lip
             g.setColor(new Color(255, 255, 255, 200));
             g.fill(new RoundRectangle2D.Double(cx - 9 * u, top - 2 * u, 18 * u, 4 * u, 2 * u, 2 * u));
             g.setColor(new Color(36, 74, 98, 200));
             g.setStroke(new BasicStroke(2.2f));
             g.draw(new RoundRectangle2D.Double(cx - 9 * u, top - 2 * u, 18 * u, 4 * u, 2 * u, 2 * u));
 
-            // Glass highlight
             g.setColor(new Color(255, 255, 255, 140));
             g.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             g.draw(new Line2D.Double(cx - 4.5 * u, top + 4 * u, cx - 4.5 * u, top + 20 * u));
 
-            // Bubbles inside the liquid
             bubble(g, cx - 9 * u, top + 62 * u, 2.2 * u);
             bubble(g, cx + 7 * u, top + 57 * u, 1.5 * u);
             bubble(g, cx + 13 * u, top + 65 * u, 1.1 * u);
             bubble(g, cx - 1 * u, top + 67 * u, 1.3 * u);
 
-            // Vapor above the flask
             bubble(g, cx + 3 * u, top - 8 * u, 1.7 * u);
             bubble(g, cx - 3 * u, top - 15 * u, 1.2 * u);
             bubble(g, cx + 4 * u, top - 22 * u, 0.9 * u);
 
-            // Beaker
             double bkx = cx + 26 * u;
             double bkw = 22 * u;
             double bkh = 28 * u;
@@ -423,7 +398,6 @@ private JLabel lowStockValue;
                 g.draw(new Line2D.Double(bkx + bkw - 6 * u, my, bkx + bkw - 1.5 * u, my));
             }
 
-            // Two test tubes
             double tw = 6 * u;
             double th = 40 * u;
             double ty = base - th;
@@ -434,7 +408,6 @@ private JLabel lowStockValue;
             drawVessel(g, testTube(t2x, ty + 6 * u, tw, th - 6 * u), ty + 22 * u, base,
                     new Color(120, 205, 192, 215), new Color(60, 140, 150, 235));
 
-            // Floating benzene-style rings
             g.setStroke(new BasicStroke(1.8f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             g.setColor(new Color(47, 88, 116, 120));
             drawHexagon(g, cx + 38 * u, cy - 40 * u, 7 * u);
@@ -464,7 +437,6 @@ private JLabel lowStockValue;
         WelcomeBackgroundPanel panel = new WelcomeBackgroundPanel();
         panel.setBorder(new EmptyBorder(18, 28, 18, 28));
 
-        // Application header
         JPanel header = new JPanel(new BorderLayout());
         header.setOpaque(false);
 
@@ -488,7 +460,6 @@ private JLabel lowStockValue;
         version.setForeground(new Color(74, 105, 125));
         header.add(version, BorderLayout.EAST);
 
-        // LEFT: introduction text, vertically centered in its column
         JPanel intro = new JPanel();
         intro.setOpaque(false);
         intro.setLayout(new BoxLayout(intro, BoxLayout.Y_AXIS));
@@ -553,13 +524,10 @@ private JLabel lowStockValue;
         intro.add(continueButton);
         intro.add(Box.createVerticalGlue());
 
-        // RIGHT: laboratory illustration
         LabIllustrationPanel illustration = new LabIllustrationPanel();
         illustration.setPreferredSize(new Dimension(480, 480));
         illustration.setMinimumSize(new Dimension(320, 320));
 
-        // Text + illustration form ONE block with a fixed, small gap,
-        // and that block is centered, so the spacing is even on every side.
         JPanel cluster = new JPanel(new GridBagLayout());
         cluster.setOpaque(false);
 
@@ -597,7 +565,6 @@ private JLabel lowStockValue;
     }
 
     private JPanel createRoleScreen() {
-        // Reuse the exact gradient background from the welcome screen.
         WelcomeBackgroundPanel panel = new WelcomeBackgroundPanel();
         panel.setLayout(new GridBagLayout());
 
@@ -699,24 +666,24 @@ private JLabel lowStockValue;
         );
         JTable inventoryTable = styledTable(inventoryModel);
         inventoryTable.addMouseListener(new java.awt.event.MouseAdapter() {
-    @Override
-    public void mouseClicked(java.awt.event.MouseEvent e) {
-        if (e.getClickCount() != 1) return;
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (e.getClickCount() != 1) return;
 
-        int row = inventoryTable.getSelectedRow();
+                int row = inventoryTable.getSelectedRow();
 
-        if (row >= 0) {
-            int modelRow = inventoryTable.convertRowIndexToModel(row);
-            String equipmentID = inventoryModel.getValueAt(modelRow, 0).toString();
+                if (row >= 0) {
+                    int modelRow = inventoryTable.convertRowIndexToModel(row);
+                    String equipmentID = inventoryModel.getValueAt(modelRow, 0).toString();
 
-            Equipment equipment = equipmentManager.searchEquipment(equipmentID);
+                    Equipment equipment = equipmentManager.searchEquipment(equipmentID);
 
-            if (equipment != null) {
-                showEquipmentDetails(equipment);
+                    if (equipment != null) {
+                        showEquipmentDetails(equipment);
+                    }
+                }
             }
-        }
-    }
-});
+        });
 
         JPanel inventoryTop = new JPanel(new BorderLayout(5, 8));
         inventoryTop.setOpaque(false);
@@ -731,14 +698,14 @@ private JLabel lowStockValue;
         right.setLayout(new BoxLayout(right, BoxLayout.Y_AXIS));
 
         JPanel requestForm = whiteCard();
-requestForm.setLayout(new BoxLayout(requestForm, BoxLayout.Y_AXIS));
+        requestForm.setLayout(new BoxLayout(requestForm, BoxLayout.Y_AXIS));
 
-JPanel formContent = new JPanel();
-formContent.setLayout(new BoxLayout(formContent, BoxLayout.Y_AXIS));
-formContent.setOpaque(false);
-formContent.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JPanel formContent = new JPanel();
+        formContent.setLayout(new BoxLayout(formContent, BoxLayout.Y_AXIS));
+        formContent.setOpaque(false);
+        formContent.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-formContent.setMaximumSize(new Dimension(500, Integer.MAX_VALUE));
+        formContent.setMaximumSize(new Dimension(500, Integer.MAX_VALUE));
 
         JLabel requestTitle = heading("Borrowing Request");
         requestTitle.setFont(new Font("SansSerif", Font.BOLD, 19));
@@ -760,53 +727,53 @@ formContent.setMaximumSize(new Dimension(500, Integer.MAX_VALUE));
         selectedScroll.setMinimumSize(new Dimension(100, 160));
         List<BorrowRequestItem> selectedItems = new ArrayList<>();
 
-       requestForm.add(requestTitle);
-requestForm.add(Box.createVerticalStrut(15));
+        requestForm.add(requestTitle);
+        requestForm.add(Box.createVerticalStrut(15));
 
-formContent.add(centeredFieldLabel("Student Name"));
-formContent.add(studentNameField);
-formContent.add(Box.createVerticalStrut(7));
+        formContent.add(centeredFieldLabel("Student Name"));
+        formContent.add(studentNameField);
+        formContent.add(Box.createVerticalStrut(7));
 
-formContent.add(centeredFieldLabel("Student ID"));
-formContent.add(studentIDField);
-formContent.add(Box.createVerticalStrut(7));
+        formContent.add(centeredFieldLabel("Student ID"));
+        formContent.add(studentIDField);
+        formContent.add(Box.createVerticalStrut(7));
 
-formContent.add(centeredFieldLabel("Select Equipment"));
-formContent.add(equipmentChoice);
-formContent.add(Box.createVerticalStrut(7));
+        formContent.add(centeredFieldLabel("Select Equipment"));
+        formContent.add(equipmentChoice);
+        formContent.add(Box.createVerticalStrut(7));
 
-formContent.add(centeredFieldLabel("Quantity"));
-formContent.add(quantityField);
-formContent.add(Box.createVerticalStrut(7));
+        formContent.add(centeredFieldLabel("Quantity"));
+        formContent.add(quantityField);
+        formContent.add(Box.createVerticalStrut(7));
 
-formContent.add(centeredFieldLabel("Other Equipment"));
-formContent.add(otherNameField);
-formContent.add(Box.createVerticalStrut(10));
+        formContent.add(centeredFieldLabel("Other Equipment"));
+        formContent.add(otherNameField);
+        formContent.add(Box.createVerticalStrut(10));
 
-JPanel addRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
-addRow.setOpaque(false);
-JButton addItem = button("+ Add to Request");
-addRow.add(addItem);
-formContent.add(addRow);
+        JPanel addRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
+        addRow.setOpaque(false);
+        JButton addItem = button("+ Add to Request");
+        addRow.add(addItem);
+        formContent.add(addRow);
 
-formContent.add(Box.createVerticalStrut(12));
+        formContent.add(Box.createVerticalStrut(12));
 
-formContent.add(centeredFieldLabel("Selected Equipment"));
-formContent.add(selectedScroll);
-formContent.add(Box.createVerticalStrut(10));
+        formContent.add(centeredFieldLabel("Selected Equipment"));
+        formContent.add(selectedScroll);
+        formContent.add(Box.createVerticalStrut(10));
 
-JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 0));
-actionRow.setOpaque(false);
+        JPanel actionRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 5, 0));
+        actionRow.setOpaque(false);
 
-JButton removeItem = secondaryButton("Remove Selected");
-JButton submit = button("Submit Request");
+        JButton removeItem = secondaryButton("Remove Selected");
+        JButton submit = button("Submit Request");
 
-actionRow.add(removeItem);
-actionRow.add(submit);
+        actionRow.add(removeItem);
+        actionRow.add(submit);
 
-formContent.add(actionRow);
+        formContent.add(actionRow);
 
-requestForm.add(formContent);
+        requestForm.add(formContent);
 
         equipmentChoice.addItem("-- Select Equipment --");
         equipmentChoice.addItem("OTHER");
@@ -947,97 +914,97 @@ requestForm.add(formContent);
     }
 
     private JLabel centeredFieldLabel(String text) {
-    JLabel label = fieldLabel(text);
-    label.setHorizontalAlignment(SwingConstants.CENTER);
-    label.setAlignmentX(Component.CENTER_ALIGNMENT);
-    return label;
-}
+        JLabel label = fieldLabel(text);
+        label.setHorizontalAlignment(SwingConstants.CENTER);
+        label.setAlignmentX(Component.CENTER_ALIGNMENT);
+        return label;
+    }
 
     private void showEquipmentDetails(Equipment equipment) {
-    JDialog dialog = new JDialog(this, "Equipment Details", true);
-    dialog.setLayout(new BorderLayout(10, 10));
+        JDialog dialog = new JDialog(this, "Equipment Details", true);
+        dialog.setLayout(new BorderLayout(10, 10));
 
-    JPanel content = new JPanel();
-    content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
-    content.setBackground(Color.WHITE);
-    content.setBorder(new EmptyBorder(18, 20, 18, 20));
+        JPanel content = new JPanel();
+        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
+        content.setBackground(Color.WHITE);
+        content.setBorder(new EmptyBorder(18, 20, 18, 20));
 
-    JLabel title = heading(equipment.getName());
-    title.setFont(new Font("SansSerif", Font.BOLD, 20));
-    title.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel title = heading(equipment.getName());
+        title.setFont(new Font("SansSerif", Font.BOLD, 20));
+        title.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    JLabel id = new JLabel("Equipment ID: " + equipment.getEquipmentID());
-    id.setFont(new Font("SansSerif", Font.PLAIN, 12));
-    id.setForeground(Color.GRAY);
-    id.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel id = new JLabel("Equipment ID: " + equipment.getEquipmentID());
+        id.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        id.setForeground(Color.GRAY);
+        id.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    JLabel category = new JLabel("Category: " + equipment.getCategory());
-    category.setFont(new Font("SansSerif", Font.PLAIN, 13));
-    category.setForeground(TEXT);
-    category.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel category = new JLabel("Category: " + equipment.getCategory());
+        category.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        category.setForeground(TEXT);
+        category.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    JLabel available = new JLabel(
-            "Available Quantity: " + equipment.getAvailableQuantity()
-    );
-    available.setFont(new Font("SansSerif", Font.BOLD, 13));
-    available.setForeground(NAVY);
-    available.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel available = new JLabel(
+                "Available Quantity: " + equipment.getAvailableQuantity()
+        );
+        available.setFont(new Font("SansSerif", Font.BOLD, 13));
+        available.setForeground(NAVY);
+        available.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    JLabel descriptionLabel = fieldLabel("Description");
-    descriptionLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel descriptionLabel = fieldLabel("Description");
+        descriptionLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    String equipmentDescription = equipment.getDescription();
+        String equipmentDescription = equipment.getDescription();
 
-    JTextArea description = new JTextArea(
-            equipmentDescription == null || equipmentDescription.trim().isEmpty()
-                    ? "No description available."
-                    : equipmentDescription
-    );
+        JTextArea description = new JTextArea(
+                equipmentDescription == null || equipmentDescription.trim().isEmpty()
+                        ? "No description available."
+                        : equipmentDescription
+        );
 
-    description.setFont(new Font("SansSerif", Font.PLAIN, 13));
-    description.setForeground(TEXT);
-    description.setLineWrap(true);
-    description.setWrapStyleWord(true);
-    description.setEditable(false);
-    description.setOpaque(false);
-    description.setFocusable(false);
-    description.setBorder(null);
+        description.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        description.setForeground(TEXT);
+        description.setLineWrap(true);
+        description.setWrapStyleWord(true);
+        description.setEditable(false);
+        description.setOpaque(false);
+        description.setFocusable(false);
+        description.setBorder(null);
 
-    JScrollPane descriptionScroll = new JScrollPane(description);
-    descriptionScroll.setBorder(BorderFactory.createEmptyBorder());
-    descriptionScroll.setPreferredSize(new Dimension(330, 90));
-    descriptionScroll.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JScrollPane descriptionScroll = new JScrollPane(description);
+        descriptionScroll.setBorder(BorderFactory.createEmptyBorder());
+        descriptionScroll.setPreferredSize(new Dimension(330, 90));
+        descriptionScroll.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    JPanel descriptionPanel = new JPanel(new BorderLayout());
-    descriptionPanel.setBackground(new Color(242, 247, 250));
-    descriptionPanel.setBorder(new EmptyBorder(10, 12, 10, 12));
-    descriptionPanel.add(descriptionScroll, BorderLayout.CENTER);
-    descriptionPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JPanel descriptionPanel = new JPanel(new BorderLayout());
+        descriptionPanel.setBackground(new Color(242, 247, 250));
+        descriptionPanel.setBorder(new EmptyBorder(10, 12, 10, 12));
+        descriptionPanel.add(descriptionScroll, BorderLayout.CENTER);
+        descriptionPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    JButton close = secondaryButton("Close");
-    close.setAlignmentX(Component.CENTER_ALIGNMENT);
-    close.addActionListener(e -> dialog.dispose());
+        JButton close = secondaryButton("Close");
+        close.setAlignmentX(Component.CENTER_ALIGNMENT);
+        close.addActionListener(e -> dialog.dispose());
 
-    content.add(title);
-    content.add(Box.createVerticalStrut(5));
-    content.add(id);
-    content.add(Box.createVerticalStrut(15));
-    content.add(category);
-    content.add(Box.createVerticalStrut(7));
-    content.add(available);
-    content.add(Box.createVerticalStrut(18));
-    content.add(descriptionLabel);
-    content.add(Box.createVerticalStrut(7));
-    content.add(descriptionPanel);
-    content.add(Box.createVerticalStrut(18));
-    content.add(close);
+        content.add(title);
+        content.add(Box.createVerticalStrut(5));
+        content.add(id);
+        content.add(Box.createVerticalStrut(15));
+        content.add(category);
+        content.add(Box.createVerticalStrut(7));
+        content.add(available);
+        content.add(Box.createVerticalStrut(18));
+        content.add(descriptionLabel);
+        content.add(Box.createVerticalStrut(7));
+        content.add(descriptionPanel);
+        content.add(Box.createVerticalStrut(18));
+        content.add(close);
 
-    dialog.setContentPane(content);
-    dialog.setSize(390, 340);
-    dialog.setResizable(false);
-    dialog.setLocationRelativeTo(this);
-    dialog.setVisible(true);
-}
+        dialog.setContentPane(content);
+        dialog.setSize(390, 340);
+        dialog.setResizable(false);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+    }
 
     private void showStudentRequestStatusDialog() {
         JDialog dialog = new JDialog(this, "My Request Status", true);
@@ -1091,7 +1058,6 @@ requestForm.add(formContent);
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
 
-        // Clear the search field and results when the dialog is closed.
         studentIDSearch.setText("");
         statusModel.setRowCount(0);
     }
@@ -1145,480 +1111,454 @@ requestForm.add(formContent);
         }
     }
 
-    
-private JPanel createPersonnelDashboard() {
-    JPanel page = pagePanel();
-    page.setLayout(new BorderLayout(0, 0));
+    private JPanel createPersonnelDashboard() {
+        JPanel page = pagePanel();
+        page.setLayout(new BorderLayout(0, 0));
 
-    // MAIN SIDEBAR
-    JPanel sidebar = new JPanel();
-    sidebar.setBackground(new Color(25, 42, 75));
-    sidebar.setPreferredSize(new Dimension(215, 0));
-    sidebar.setBorder(new EmptyBorder(25, 15, 20, 15));
-    sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
+        JPanel sidebar = new JPanel();
+        sidebar.setBackground(new Color(25, 42, 75));
+        sidebar.setPreferredSize(new Dimension(215, 0));
+        sidebar.setBorder(new EmptyBorder(25, 15, 20, 15));
+        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
 
-    JLabel systemName = new JLabel("<html>CHEMISTRY<br>LABORATORY<br>SYSTEM</html>");
-    systemName.setFont(new Font("SansSerif", Font.BOLD, 17));
-    systemName.setForeground(Color.WHITE);
-    systemName.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel systemName = new JLabel("<html>CHEMISTRY<br>LABORATORY<br>SYSTEM</html>");
+        systemName.setFont(new Font("SansSerif", Font.BOLD, 17));
+        systemName.setForeground(Color.WHITE);
+        systemName.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    sidebar.add(systemName);
-    sidebar.add(Box.createVerticalStrut(40));
+        sidebar.add(systemName);
+        sidebar.add(Box.createVerticalStrut(40));
 
-    JLabel menuLabel = new JLabel("MAIN MENU");
-    menuLabel.setFont(new Font("SansSerif", Font.BOLD, 11));
-    menuLabel.setForeground(new Color(170, 185, 210));
-    menuLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
-    sidebar.add(menuLabel);
-    sidebar.add(Box.createVerticalStrut(15));
+        JLabel menuLabel = new JLabel("MAIN MENU");
+        menuLabel.setFont(new Font("SansSerif", Font.BOLD, 11));
+        menuLabel.setForeground(new Color(170, 185, 210));
+        menuLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sidebar.add(menuLabel);
+        sidebar.add(Box.createVerticalStrut(15));
 
-    JButton dashboardBtn = personnelNavButton("Dashboard");
-    JButton equipmentBtn = personnelNavButton("Manage Equipment");
-    JButton requestsBtn = personnelNavButton("Borrowing Requests");
-    JButton returnsBtn = personnelNavButton("Record Returns");
-    JButton historyBtn = personnelNavButton("Transaction History");
+        JButton dashboardBtn = personnelNavButton("Dashboard");
+        JButton equipmentBtn = personnelNavButton("Manage Equipment");
+        JButton requestsBtn = personnelNavButton("Borrowing Requests");
+        JButton returnsBtn = personnelNavButton("Record Returns");
+        JButton historyBtn = personnelNavButton("Transaction History");
 
-    sidebar.add(dashboardBtn);
-    sidebar.add(Box.createVerticalStrut(8));
-    sidebar.add(equipmentBtn);
-    sidebar.add(Box.createVerticalStrut(8));
-    sidebar.add(requestsBtn);
-    sidebar.add(Box.createVerticalStrut(8));
-    sidebar.add(returnsBtn);
-    sidebar.add(Box.createVerticalStrut(8));
-    sidebar.add(historyBtn);
+        sidebar.add(dashboardBtn);
+        sidebar.add(Box.createVerticalStrut(8));
+        sidebar.add(equipmentBtn);
+        sidebar.add(Box.createVerticalStrut(8));
+        sidebar.add(requestsBtn);
+        sidebar.add(Box.createVerticalStrut(8));
+        sidebar.add(returnsBtn);
+        sidebar.add(Box.createVerticalStrut(8));
+        sidebar.add(historyBtn);
 
-    sidebar.add(Box.createVerticalGlue());
+        sidebar.add(Box.createVerticalGlue());
 
-    JButton logout = personnelNavButton("Logout");
-    logout.addActionListener(e -> {
-        saveData();
-        showScreen("ROLE");
-    });
-    sidebar.add(logout);
+        JButton logout = personnelNavButton("Logout");
+        logout.addActionListener(e -> {
+            saveData();
+            showScreen("ROLE");
+        });
+        sidebar.add(logout);
 
-    // DASHBOARD CONTENT
-    JPanel mainContent = new JPanel(new BorderLayout(0, 18));
-    mainContent.setOpaque(false);
-    mainContent.setBorder(new EmptyBorder(25, 25, 25, 25));
+        JPanel mainContent = new JPanel(new BorderLayout(0, 18));
+        mainContent.setOpaque(false);
+        mainContent.setBorder(new EmptyBorder(25, 25, 25, 25));
 
-    // HEADER
-    JPanel header = new JPanel(new BorderLayout());
-    header.setOpaque(false);
+        JPanel header = new JPanel(new BorderLayout());
+        header.setOpaque(false);
 
-    JPanel headingPanel = new JPanel();
-    headingPanel.setOpaque(false);
-    headingPanel.setLayout(new BoxLayout(headingPanel, BoxLayout.Y_AXIS));
+        JPanel headingPanel = new JPanel();
+        headingPanel.setOpaque(false);
+        headingPanel.setLayout(new BoxLayout(headingPanel, BoxLayout.Y_AXIS));
 
-    JLabel title = heading("Dashboard Overview");
-    title.setFont(new Font("SansSerif", Font.BOLD, 25));
-    title.setForeground(NAVY);
+        JLabel title = heading("Dashboard Overview");
+        title.setFont(new Font("SansSerif", Font.BOLD, 25));
+        title.setForeground(NAVY);
 
-    JLabel subtitle = new JLabel("Welcome to the Laboratory Personnel Portal");
-    subtitle.setFont(new Font("SansSerif", Font.PLAIN, 13));
-    subtitle.setForeground(Color.GRAY);
+        JLabel subtitle = new JLabel("Welcome to the Laboratory Personnel Portal");
+        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        subtitle.setForeground(Color.GRAY);
 
-    headingPanel.add(title);
-    headingPanel.add(Box.createVerticalStrut(5));
-    headingPanel.add(subtitle);
+        headingPanel.add(title);
+        headingPanel.add(Box.createVerticalStrut(5));
+        headingPanel.add(subtitle);
 
-    header.add(headingPanel, BorderLayout.WEST);
-    mainContent.add(header, BorderLayout.NORTH);
+        header.add(headingPanel, BorderLayout.WEST);
+        mainContent.add(header, BorderLayout.NORTH);
 
-    // STATISTICS
-    int equipmentCount = equipmentManager.getAllEquipment().size();
+        int equipmentCount = equipmentManager.getAllEquipment().size();
 
-    int pendingCount = 0;
-    for (BorrowRequest request : borrowingManager.getAllRequests()) {
-        boolean hasPending = false;
+        int pendingCount = 0;
+        for (BorrowRequest request : borrowingManager.getAllRequests()) {
+            boolean hasPending = false;
 
-        for (BorrowRequestItem item : request.getItems()) {
-            if ("Pending".equalsIgnoreCase(item.getApprovalStatus())) {
-                hasPending = true;
-                break;
+            for (BorrowRequestItem item : request.getItems()) {
+                if ("Pending".equalsIgnoreCase(item.getApprovalStatus())) {
+                    hasPending = true;
+                    break;
+                }
+            }
+
+            if (hasPending) pendingCount++;
+        }
+
+        int activeCount = 0;
+        for (Transaction transaction : transactionManager.getAllTransactions()) {
+            if ("Borrowed".equalsIgnoreCase(transaction.getStatus())) {
+                activeCount++;
             }
         }
 
-        if (hasPending) pendingCount++;
+        JPanel statsPanel = new JPanel(new GridLayout(1, 3, 15, 0));
+        statsPanel.setOpaque(false);
+
+        statsPanel.add(personnelStatCard(
+                "Equipment Records",
+                String.valueOf(equipmentCount),
+                "Total registered equipment"
+        ));
+
+        statsPanel.add(personnelStatCard(
+                "Pending Requests",
+                String.valueOf(pendingCount),
+                "Requests awaiting review"
+        ));
+
+        statsPanel.add(personnelStatCard(
+                "Active Transactions",
+                String.valueOf(activeCount),
+                "Currently borrowed transactions"
+        ));
+
+        JPanel center = new JPanel(new BorderLayout(0, 18));
+        center.setOpaque(false);
+        center.add(statsPanel, BorderLayout.NORTH);
+
+        JPanel actionCenter = new JPanel(new GridLayout(2, 2, 15, 15));
+        actionCenter.setOpaque(false);
+
+        pendingDashboardModel = tableModel(
+                "Request ID", "Student", "Pending Items", "Date"
+        );
+
+        JTable pendingTable = styledTable(pendingDashboardModel);
+
+        JPanel pendingPanel = dashboardTablePanel(
+                "Pending Requests",
+                pendingTable
+        );
+
+        JPanel inventoryPanel = whiteCard();
+        inventoryPanel.setLayout(new BorderLayout(8, 12));
+
+        JLabel inventoryHeading = heading("Equipment Availability");
+        inventoryHeading.setFont(new Font("SansSerif", Font.BOLD, 18));
+
+        GridLayout inventoryMetrics = new GridLayout(3, 1, 0, 8);
+        JPanel metricContainer = new JPanel(inventoryMetrics);
+        metricContainer.setOpaque(false);
+
+        availableUnitsValue = new JLabel("0");
+        fullyBorrowedValue = new JLabel("0");
+        lowStockValue = new JLabel("0");
+
+        metricContainer.add(dashboardMetric(
+                "Available Units",
+                availableUnitsValue
+        ));
+
+        metricContainer.add(dashboardMetric(
+                "Fully Borrowed Equipment",
+                fullyBorrowedValue
+        ));
+
+        metricContainer.add(dashboardMetric(
+                "Low Stock (1-2 units)",
+                lowStockValue
+        ));
+
+        inventoryPanel.add(inventoryHeading, BorderLayout.NORTH);
+        inventoryPanel.add(metricContainer, BorderLayout.CENTER);
+
+        borrowedDashboardModel = tableModel(
+                "Transaction ID", "Student", "Equipment", "Quantity"
+        );
+
+        JTable borrowedTable = styledTable(borrowedDashboardModel);
+
+        JPanel borrowedPanel = dashboardTablePanel(
+                "Currently Borrowed",
+                borrowedTable
+        );
+
+        recentDashboardModel = tableModel(
+                "Transaction ID", "Student", "Borrow Date", "Return Date", "Status"
+        );
+
+        JTable recentTable = styledTable(recentDashboardModel);
+
+        JPanel recentPanel = dashboardTablePanel(
+                "Recent Transactions",
+                recentTable
+        );
+
+        actionCenter.add(pendingPanel);
+        actionCenter.add(inventoryPanel);
+        actionCenter.add(borrowedPanel);
+        actionCenter.add(recentPanel);
+
+        center.add(actionCenter, BorderLayout.CENTER);
+
+        mainContent.add(center, BorderLayout.CENTER);
+
+        page.add(sidebar, BorderLayout.WEST);
+        page.add(mainContent, BorderLayout.CENTER);
+
+        equipmentBtn.addActionListener(e -> manageEquipment());
+        requestsBtn.addActionListener(e -> reviewRequests());
+        returnsBtn.addActionListener(e -> recordReturns());
+        historyBtn.addActionListener(e -> transactionHistory());
+
+        return page;
     }
 
-    int activeCount = 0;
-    for (Transaction transaction : transactionManager.getAllTransactions()) {
-        if ("Borrowed".equalsIgnoreCase(transaction.getStatus())) {
-            activeCount++;
-        }
+    private JButton personnelNavButton(String text) {
+        JButton btn = new JButton(text);
+
+        btn.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        btn.setForeground(Color.WHITE);
+        btn.setBackground(new Color(25, 42, 75));
+
+        btn.setHorizontalAlignment(SwingConstants.LEFT);
+        btn.setBorder(BorderFactory.createEmptyBorder(11, 12, 11, 8));
+
+        btn.setFocusPainted(false);
+        btn.setOpaque(true);
+        btn.setContentAreaFilled(true);
+        btn.setBorderPainted(false);
+
+        btn.setAlignmentX(Component.LEFT_ALIGNMENT);
+        btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 43));
+        btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        return btn;
     }
 
-    JPanel statsPanel = new JPanel(new GridLayout(1, 3, 15, 0));
-    statsPanel.setOpaque(false);
+    private JPanel personnelStatCard(String title, String value, String description) {
+        JPanel card = whiteCard();
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        card.setBorder(new EmptyBorder(18, 18, 18, 18));
 
-    statsPanel.add(personnelStatCard(
-            "Equipment Records",
-            String.valueOf(equipmentCount),
-            "Total registered equipment"
-    ));
+        JLabel titleLabel = new JLabel(title);
+        titleLabel.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        titleLabel.setForeground(Color.GRAY);
 
-    statsPanel.add(personnelStatCard(
-            "Pending Requests",
-            String.valueOf(pendingCount),
-            "Requests awaiting review"
-    ));
+        JLabel valueLabel = new JLabel(value);
+        valueLabel.setFont(new Font("SansSerif", Font.BOLD, 29));
+        valueLabel.setForeground(NAVY);
 
-    statsPanel.add(personnelStatCard(
-            "Active Transactions",
-            String.valueOf(activeCount),
-            "Currently borrowed transactions"
-    ));
+        JLabel descLabel = new JLabel(description);
+        descLabel.setFont(new Font("SansSerif", Font.PLAIN, 11));
+        descLabel.setForeground(Color.GRAY);
 
-    // CENTER CONTENT
-    JPanel center = new JPanel(new BorderLayout(0, 18));
-    center.setOpaque(false);
-    center.add(statsPanel, BorderLayout.NORTH);
+        card.add(titleLabel);
+        card.add(Box.createVerticalStrut(9));
+        card.add(valueLabel);
+        card.add(Box.createVerticalStrut(5));
+        card.add(descLabel);
 
-   
-
-    JPanel actionCenter = new JPanel(new GridLayout(2, 2, 15, 15));
-    actionCenter.setOpaque(false);
-
-    pendingDashboardModel = tableModel(
-            "Request ID", "Student", "Pending Items", "Date"
-    );
-
-    JTable pendingTable = styledTable(pendingDashboardModel);
-
-    JPanel pendingPanel = dashboardTablePanel(
-            "Pending Requests",
-            pendingTable
-    );
-
-    JPanel inventoryPanel = whiteCard();
-    inventoryPanel.setLayout(new BorderLayout(8, 12));
-
-    JLabel inventoryHeading = heading("Equipment Availability");
-    inventoryHeading.setFont(new Font("SansSerif", Font.BOLD, 18));
-
-    GridLayout inventoryMetrics = new GridLayout(3, 1, 0, 8);
-JPanel metricContainer = new JPanel(inventoryMetrics);
-metricContainer.setOpaque(false);
-
-availableUnitsValue = new JLabel("0");
-fullyBorrowedValue = new JLabel("0");
-lowStockValue = new JLabel("0");
-
-metricContainer.add(dashboardMetric(
-        "Available Units",
-        availableUnitsValue
-));
-
-metricContainer.add(dashboardMetric(
-        "Fully Borrowed Equipment",
-        fullyBorrowedValue
-));
-
-metricContainer.add(dashboardMetric(
-        "Low Stock (1-2 units)",
-        lowStockValue
-));
-
-    inventoryPanel.add(inventoryHeading, BorderLayout.NORTH);
-    inventoryPanel.add(metricContainer, BorderLayout.CENTER);
-
-    // 3. CURRENTLY BORROWED
-    borrowedDashboardModel = tableModel(
-            "Transaction ID", "Student", "Equipment", "Quantity"
-    );
-
-    JTable borrowedTable = styledTable(borrowedDashboardModel);
-
-    JPanel borrowedPanel = dashboardTablePanel(
-            "Currently Borrowed",
-            borrowedTable
-    );
-
-    // 4. RECENT TRANSACTIONS
-    recentDashboardModel = tableModel(
-            "Transaction ID", "Student", "Borrow Date", "Return Date", "Status"
-    );
-
-    JTable recentTable = styledTable(recentDashboardModel);
-
-    JPanel recentPanel = dashboardTablePanel(
-            "Recent Transactions",
-            recentTable
-    );
-
-    actionCenter.add(pendingPanel);
-    actionCenter.add(inventoryPanel);
-    actionCenter.add(borrowedPanel);
-    actionCenter.add(recentPanel);
-
-    center.add(actionCenter, BorderLayout.CENTER);
-
-
-    mainContent.add(center, BorderLayout.CENTER);
-
-    page.add(sidebar, BorderLayout.WEST);
-    page.add(mainContent, BorderLayout.CENTER);
-
-    // SIDEBAR ACTIONS
-    equipmentBtn.addActionListener(e -> manageEquipment());
-    requestsBtn.addActionListener(e -> reviewRequests());
-    returnsBtn.addActionListener(e -> recordReturns());
-    historyBtn.addActionListener(e -> transactionHistory());
-
-    return page;
-}
-
-
-// SIDEBAR BUTTON
-private JButton personnelNavButton(String text) {
-    JButton btn = new JButton(text);
-
-    btn.setFont(new Font("SansSerif", Font.PLAIN, 13));
-    btn.setForeground(Color.WHITE);
-    btn.setBackground(new Color(25, 42, 75));
-
-    btn.setHorizontalAlignment(SwingConstants.LEFT);
-    btn.setBorder(BorderFactory.createEmptyBorder(11, 12, 11, 8));
-
-    btn.setFocusPainted(false);
-    btn.setOpaque(true);
-    btn.setContentAreaFilled(true);
-    btn.setBorderPainted(false);
-
-    btn.setAlignmentX(Component.LEFT_ALIGNMENT);
-    btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 43));
-    btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-    return btn;
-}
-
-
-// STATISTICS CARD
-private JPanel personnelStatCard(String title, String value, String description) {
-    JPanel card = whiteCard();
-    card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-    card.setBorder(new EmptyBorder(18, 18, 18, 18));
-
-    JLabel titleLabel = new JLabel(title);
-    titleLabel.setFont(new Font("SansSerif", Font.PLAIN, 13));
-    titleLabel.setForeground(Color.GRAY);
-
-    JLabel valueLabel = new JLabel(value);
-    valueLabel.setFont(new Font("SansSerif", Font.BOLD, 29));
-    valueLabel.setForeground(NAVY);
-
-    JLabel descLabel = new JLabel(description);
-    descLabel.setFont(new Font("SansSerif", Font.PLAIN, 11));
-    descLabel.setForeground(Color.GRAY);
-
-    card.add(titleLabel);
-    card.add(Box.createVerticalStrut(9));
-    card.add(valueLabel);
-    card.add(Box.createVerticalStrut(5));
-    card.add(descLabel);
-
-    return card;
-}
-
-// DASHBOARD TABLE PANEL
-private JPanel dashboardTablePanel(String title, JTable table) {
-    JPanel panel = whiteCard();
-    panel.setLayout(new BorderLayout(0, 10));
-
-    JLabel headingLabel = heading(title);
-    headingLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
-
-    panel.add(headingLabel, BorderLayout.NORTH);
-    panel.add(scroll(table), BorderLayout.CENTER);
-
-    return panel;
-}
-
-// DASHBOARD INVENTORY METRIC
-private JPanel dashboardMetric(String title, JLabel value) {
-    JPanel panel = new JPanel(new BorderLayout());
-    panel.setBackground(new Color(242, 247, 250));
-    panel.setBorder(new EmptyBorder(9, 12, 9, 12));
-
-    JLabel name = new JLabel(title);
-    name.setFont(new Font("SansSerif", Font.PLAIN, 12));
-    name.setForeground(Color.GRAY);
-
-    value.setFont(new Font("SansSerif", Font.BOLD, 21));
-    value.setForeground(NAVY);
-
-    panel.add(name, BorderLayout.WEST);
-    panel.add(value, BorderLayout.EAST);
-
-    return panel;
-}
-
-
-// REFRESH PERSONNEL DASHBOARD
-private void refreshPersonnelDashboard() {
-
-    if (pendingDashboardModel == null) return;
-
-    pendingDashboardModel.setRowCount(0);
-    borrowedDashboardModel.setRowCount(0);
-    recentDashboardModel.setRowCount(0);
-
-    int availableUnits = 0;
-    int fullyBorrowed = 0;
-    int lowStock = 0;
-
-    for (Equipment eq : equipmentManager.getAllEquipment()) {
-
-        int available = eq.getAvailableQuantity();
-
-        availableUnits += available;
-
-        if (available == 0 && eq.getBorrowedQuantity() > 0) {
-            fullyBorrowed++;
-        }
-
-        if (available > 0 && available <= 2) {
-            lowStock++;
-        }
+        return card;
     }
 
-    availableUnitsValue.setText(String.valueOf(availableUnits));
-    fullyBorrowedValue.setText(String.valueOf(fullyBorrowed));
-    lowStockValue.setText(String.valueOf(lowStock));
+    private JPanel dashboardTablePanel(String title, JTable table) {
+        JPanel panel = whiteCard();
+        panel.setLayout(new BorderLayout(0, 10));
 
-    // PENDING REQUESTS
-    for (BorrowRequest request : borrowingManager.getAllRequests()) {
+        JLabel headingLabel = heading(title);
+        headingLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
 
-        int pendingItems = 0;
+        panel.add(headingLabel, BorderLayout.NORTH);
+        panel.add(scroll(table), BorderLayout.CENTER);
 
-        for (BorrowRequestItem item : request.getItems()) {
-            if ("Pending".equalsIgnoreCase(item.getApprovalStatus())) {
-                pendingItems++;
+        return panel;
+    }
+
+    private JPanel dashboardMetric(String title, JLabel value) {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(new Color(242, 247, 250));
+        panel.setBorder(new EmptyBorder(9, 12, 9, 12));
+
+        JLabel name = new JLabel(title);
+        name.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        name.setForeground(Color.GRAY);
+
+        value.setFont(new Font("SansSerif", Font.BOLD, 21));
+        value.setForeground(NAVY);
+
+        panel.add(name, BorderLayout.WEST);
+        panel.add(value, BorderLayout.EAST);
+
+        return panel;
+    }
+
+    private void refreshPersonnelDashboard() {
+
+        if (pendingDashboardModel == null) return;
+
+        pendingDashboardModel.setRowCount(0);
+        borrowedDashboardModel.setRowCount(0);
+        recentDashboardModel.setRowCount(0);
+
+        int availableUnits = 0;
+        int fullyBorrowed = 0;
+        int lowStock = 0;
+
+        for (Equipment eq : equipmentManager.getAllEquipment()) {
+
+            int available = eq.getAvailableQuantity();
+
+            availableUnits += available;
+
+            if (available == 0 && eq.getBorrowedQuantity() > 0) {
+                fullyBorrowed++;
+            }
+
+            if (available > 0 && available <= 2) {
+                lowStock++;
             }
         }
 
-        if (pendingItems > 0) {
-            pendingDashboardModel.addRow(new Object[]{
-                request.getRequestID(),
-                request.getStudentName(),
-                pendingItems,
-                request.getRequestDate()
-            });
-        }
-    }
-    
-    for (Transaction transaction : transactionManager.getAllTransactions()) {
+        availableUnitsValue.setText(String.valueOf(availableUnits));
+        fullyBorrowedValue.setText(String.valueOf(fullyBorrowed));
+        lowStockValue.setText(String.valueOf(lowStock));
 
-        if (!"Borrowed".equalsIgnoreCase(transaction.getStatus())) {
-            continue;
-        }
+        for (BorrowRequest request : borrowingManager.getAllRequests()) {
 
-        BorrowRequest request = transaction.getRequest();
+            int pendingItems = 0;
 
-        for (BorrowRequestItem item : request.getItems()) {
+            for (BorrowRequestItem item : request.getItems()) {
+                if ("Pending".equalsIgnoreCase(item.getApprovalStatus())) {
+                    pendingItems++;
+                }
+            }
 
-            if ("Approved".equalsIgnoreCase(item.getApprovalStatus())
-                    && item.getReturnCondition() == null) {
-
-                borrowedDashboardModel.addRow(new Object[]{
-                    transaction.getTransactionID(),
-                    request.getStudentName(),
-                    requestItemName(item),
-                    item.getQuantity()
+            if (pendingItems > 0) {
+                pendingDashboardModel.addRow(new Object[]{
+                        request.getRequestID(),
+                        request.getStudentName(),
+                        pendingItems,
+                        request.getRequestDate()
                 });
             }
         }
-    }
+        for (Transaction transaction : transactionManager.getAllTransactions()) {
 
-    // RECENT TRANSACTIONS
-    List<Transaction> recentTransactions =
-            new ArrayList<>(transactionManager.getAllTransactions());
+            if (!"Borrowed".equalsIgnoreCase(transaction.getStatus())) {
+                continue;
+            }
 
-    recentTransactions.sort(
-        Comparator.comparing(
-            (Transaction t) -> parseDashboardDate(t.getTransactionDate())
-        ).reversed()
-    );
+            BorrowRequest request = transaction.getRequest();
 
-    int displayed = 0;
+            for (BorrowRequestItem item : request.getItems()) {
 
-    for (Transaction transaction : recentTransactions) {
+                if ("Approved".equalsIgnoreCase(item.getApprovalStatus())
+                        && item.getReturnCondition() == null) {
 
-        if (displayed >= 8) break;
+                    borrowedDashboardModel.addRow(new Object[]{
+                            transaction.getTransactionID(),
+                            request.getStudentName(),
+                            requestItemName(item),
+                            item.getQuantity()
+                    });
+                }
+            }
+        }
 
-        BorrowRequest request = transaction.getRequest();
+        List<Transaction> recentTransactions =
+                new ArrayList<>(transactionManager.getAllTransactions());
 
-        recentDashboardModel.addRow(new Object[]{
-            transaction.getTransactionID(),
-            request.getStudentName(),
-            transaction.getTransactionDate(),
-            transaction.getReturnDate() == null
-                    ? "—" : transaction.getReturnDate(),
-            transaction.getStatus()
-        });
-
-        displayed++;
-    }
-}
-
-// PARSE TRANSACTION DATE
-private java.time.LocalDate parseDashboardDate(String date) {
-    try {
-        return java.time.LocalDate.parse(
-            date,
-            java.time.format.DateTimeFormatter.ofPattern("MM/dd/yyyy")
+        recentTransactions.sort(
+                Comparator.comparing(
+                        (Transaction t) -> parseDashboardDate(t.getTransactionDate())
+                ).reversed()
         );
-    } catch (Exception e) {
-        return java.time.LocalDate.MIN;
+
+        int displayed = 0;
+
+        for (Transaction transaction : recentTransactions) {
+
+            if (displayed >= 8) break;
+
+            BorrowRequest request = transaction.getRequest();
+
+            recentDashboardModel.addRow(new Object[]{
+                    transaction.getTransactionID(),
+                    request.getStudentName(),
+                    transaction.getTransactionDate(),
+                    transaction.getReturnDate() == null
+                            ? "—" : transaction.getReturnDate(),
+                    transaction.getStatus()
+            });
+
+            displayed++;
+        }
     }
-}
 
-// ACTION CENTER CARD
-private JPanel personnelActionCard(
-        String title,
-        String value,
-        String description,
-        String buttonText,
-        Runnable action) {
+    private java.time.LocalDate parseDashboardDate(String date) {
+        try {
+            return java.time.LocalDate.parse(
+                    date,
+                    java.time.format.DateTimeFormatter.ofPattern("MM/dd/yyyy")
+            );
+        } catch (Exception e) {
+            return java.time.LocalDate.MIN;
+        }
+    }
 
-    JPanel card = whiteCard();
-    card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-    card.setBorder(new EmptyBorder(17, 18, 17, 18));
+    private JPanel personnelActionCard(
+            String title,
+            String value,
+            String description,
+            String buttonText,
+            Runnable action) {
 
-    JLabel name = new JLabel(title);
-    name.setFont(new Font("SansSerif", Font.BOLD, 15));
-    name.setForeground(NAVY);
-    name.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JPanel card = whiteCard();
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        card.setBorder(new EmptyBorder(17, 18, 17, 18));
 
-    JLabel count = new JLabel(value);
-    count.setFont(new Font("SansSerif", Font.BOLD, 25));
-    count.setForeground(NAVY);
-    count.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel name = new JLabel(title);
+        name.setFont(new Font("SansSerif", Font.BOLD, 15));
+        name.setForeground(NAVY);
+        name.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    JLabel desc = new JLabel(
-            "<html><div style='width:230px'>"
-                    + description + "</div></html>"
-    );
-    desc.setFont(new Font("SansSerif", Font.PLAIN, 12));
-    desc.setForeground(Color.GRAY);
-    desc.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel count = new JLabel(value);
+        count.setFont(new Font("SansSerif", Font.BOLD, 25));
+        count.setForeground(NAVY);
+        count.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    JButton open = secondaryButton(buttonText);
-    open.setAlignmentX(Component.LEFT_ALIGNMENT);
-    open.addActionListener(e -> action.run());
+        JLabel desc = new JLabel(
+                "<html><div style='width:230px'>"
+                        + description + "</div></html>"
+        );
+        desc.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        desc.setForeground(Color.GRAY);
+        desc.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    card.add(name);
-    card.add(Box.createVerticalStrut(8));
-    card.add(count);
-    card.add(Box.createVerticalStrut(5));
-    card.add(desc);
-    card.add(Box.createVerticalGlue());
-    card.add(open);
+        JButton open = secondaryButton(buttonText);
+        open.setAlignmentX(Component.LEFT_ALIGNMENT);
+        open.addActionListener(e -> action.run());
 
-    return card;
-}
+        card.add(name);
+        card.add(Box.createVerticalStrut(8));
+        card.add(count);
+        card.add(Box.createVerticalStrut(5));
+        card.add(desc);
+        card.add(Box.createVerticalGlue());
+        card.add(open);
 
+        return card;
+    }
 
     private void personnelLogin() {
         JTextField username = textField(16);
