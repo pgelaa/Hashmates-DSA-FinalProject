@@ -1276,13 +1276,10 @@ private JPanel createPersonnelDashboard() {
     center.add(statsPanel, BorderLayout.NORTH);
 
    
-// ACTION CENTER
 
-    // ACTION CENTER
     JPanel actionCenter = new JPanel(new GridLayout(2, 2, 15, 15));
     actionCenter.setOpaque(false);
 
-    // 1. PENDING REQUESTS
     pendingDashboardModel = tableModel(
             "Request ID", "Student", "Pending Items", "Date"
     );
@@ -1294,7 +1291,6 @@ private JPanel createPersonnelDashboard() {
             pendingTable
     );
 
-    // 2. EQUIPMENT AVAILABILITY
     JPanel inventoryPanel = whiteCard();
     inventoryPanel.setLayout(new BorderLayout(8, 12));
 
