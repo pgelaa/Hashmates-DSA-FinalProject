@@ -106,189 +106,97 @@ public class FileManager {
 	}
 
 
-
 	private void loadSampleEquipment(EquipmentManager manager) {
 
-
-
 		manager.addEquipment(new Equipment("EQ001", "Beaker", "Glassware",
-
 				"Used for holding, mixing, and heating liquids during laboratory experiments.", 30));
 
-
-
 		manager.addEquipment(new Equipment("EQ002", "Test Tube", "Glassware",
-
 				"Used for holding, mixing, and heating small amounts of substances during experiments.", 30));
 
-
-
 		manager.addEquipment(new Equipment("EQ003", "Graduated Cylinder", "Glassware",
-
 				"Used to measure liquid volumes accurately using its marked scale.", 20));
 
-
-
 		manager.addEquipment(new Equipment("EQ004", "Erlenmeyer Flask", "Glassware",
-
 				"Used for mixing and heating solutions. Its narrow neck helps prevent spills when swirling liquids.", 15));
 
-
-
 		manager.addEquipment(new Equipment("EQ005", "Volumetric Flask", "Glassware",
-
 				"Used to prepare solutions with an exact volume and concentration.", 15));
 
-
-
 		manager.addEquipment(new Equipment("EQ006", "Florence Flask", "Glassware",
-
 				"Used for heating and boiling liquids during laboratory experiments.", 15));
 
-
-
 		manager.addEquipment(new Equipment("EQ007", "Watch Glass", "Glassware",
-
 				"Used for holding small samples, covering beakers, or evaporating small amounts of liquid.", 15));
 
-
-
 		manager.addEquipment(new Equipment("EQ008", "Glass Funnel", "Glassware",
-
 				"Used for transferring liquids into narrow containers and filtering mixtures with filter paper.", 15));
 
-
-
 		manager.addEquipment(new Equipment("EQ009", "Burette", "Glassware",
-
 				"Used to dispense precise amounts of liquid, especially during titration experiments.", 5));
 
-
-
 		manager.addEquipment(new Equipment("EQ010", "Volumetric Pipette", "Glassware",
-
 				"Used to measure and transfer one exact volume of liquid.", 6));
 
-
-
 		manager.addEquipment(new Equipment("EQ011", "Dropper (Pipette Dropper)", "Laboratory Tools",
-
 				"Used to transfer small amounts of liquid one drop at a time.", 15));
 
-
-
 		manager.addEquipment(new Equipment("EQ012", "Glass Stirring Rod", "Glassware",
-
 				"Used for mixing solutions and guiding liquids when pouring.", 20));
 
-
-
 		manager.addEquipment(new Equipment("EQ013", "Thermometer", "Measuring Equipment",
-
 				"Used to measure the temperature of substances during heating and cooling experiments.", 20));
 
-
-
 		manager.addEquipment(new Equipment("EQ014", "Analytical Balance", "Measuring Equipment",
-
 				"Used to measure small amounts of substances with high precision.", 5));
 
-
-
 		manager.addEquipment(new Equipment("EQ015", "Triple Beam Balance", "Measuring Equipment",
-
 				"Used to measure the mass of solid objects and laboratory samples.", 5));
 
-
-
 		manager.addEquipment(new Equipment("EQ016", "Bunsen Burner", "Heating Equipment",
-
 				"Used to provide an open flame for heating substances and laboratory materials.", 10));
 
-
-
 		manager.addEquipment(new Equipment("EQ017", "Hot Plate", "Heating Equipment",
-
 				"Used to heat liquids and solutions without an open flame.", 5));
 
-
-
 		manager.addEquipment(new Equipment("EQ018", "Crucible", "Ceramic Ware",
-
 				"Used for heating small amounts of solid substances at very high temperatures.", 5));
 
-
-
 		manager.addEquipment(new Equipment("EQ019", "Evaporating Dish", "Ceramic Ware",
-
-				"Used to evaporate liquids from solutions and recover dissolved solids.", 6));
-
-
+    			"Used to evaporate liquids from solutions and recover dissolved solids.", 6));
 
 		manager.addEquipment(new Equipment("EQ020", "Wire Gauze", "Laboratory Hardware",
-
 				"Used to support glassware and distribute heat evenly during heating.", 15));
 
-
-
 		manager.addEquipment(new Equipment("EQ021", "Tripod Stand", "Laboratory Hardware",
-
 				"Used to support containers above a Bunsen burner during heating.", 5));
 
-
-
 		manager.addEquipment(new Equipment("EQ022", "Compound Microscope", "Laboratory Equipment",
-
 				"Used to magnify and observe tiny specimens such as cells and microorganisms.", 5));
 
-
-
 		manager.addEquipment(new Equipment("EQ023", "Safety Goggles", "PPE",
-
 				"Used to protect the eyes from chemical splashes and flying particles.", 20));
 
-
-
 		manager.addEquipment(new Equipment("EQ024", "Test Tube Holder", "Laboratory Tools",
-
 				"Used to grip test tubes safely, especially when heating them.", 30));
 
-
-
 		manager.addEquipment(new Equipment("EQ025", "Test Tube Rack", "Laboratory Hardware",
-
 				"Used to keep multiple test tubes upright and organized during experiments.", 5));
 
-
-
 		manager.addEquipment(new Equipment("EQ026", "Mortar and Pestle", "Ceramic Ware",
-
 				"Used to crush and grind solid substances into smaller particles or powder.", 10));
 
-
-
 		manager.addEquipment(new Equipment("EQ027", "Spatula", "Laboratory Tools",
-
 				"Used to scoop and transfer small amounts of solid chemicals.", 20));
 
-
-
 		manager.addEquipment(new Equipment("EQ028", "Tongs", "Laboratory Tools",
-
 				"Used to grip and transfer hot laboratory equipment and containers.", 15));
 
-
-
 		manager.addEquipment(new Equipment("EQ029", "Wash Bottle", "Laboratory Tools",
-
 				"Used to dispense distilled water for rinsing glassware and washing laboratory samples.", 15));
 
-
-
 		manager.addEquipment(new Equipment("EQ030", "Clay Triangle", "Laboratory Hardware",
-
-				"Used to support a crucible over a flame during high-temperature heating.", 5));
-
+    			"Used to support a crucible over a flame during high-temperature heating.", 5));
 	}
 
 
