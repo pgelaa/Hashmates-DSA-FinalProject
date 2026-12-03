@@ -203,152 +203,77 @@ public class FileManager {
 
 	public void saveRequests(BorrowingManager manager) {
 
-
-
 		try (PrintWriter writer = new PrintWriter(new FileWriter(REQUEST_FILE))) {
-
-
 
 			for (BorrowRequest request : manager.getAllRequests()) {
 
-
-
 				StringBuilder itemsData = new StringBuilder();
-
-
 
 				for (BorrowRequestItem item : request.getItems()) {
 
-
-
 					if (itemsData.length() > 0) {
-
 						itemsData.append(";");
-
 					}
 
-
-
 					itemsData.append(serializeItem(item));
-
 				}
 
-
-
 				writer.println(csvField(request.getRequestID()) + "," + csvField(request.getStudentID()) + ","
-
 						+ csvField(request.getStudentName()) + "," + csvField(request.getRequestDate()) + ","
-
 						+ csvField(request.getStatus()) + "," + csvField(itemsData.toString()));
-
 			}
 
-
-
 		} catch (IOException e) {
-
 			System.out.println("Error saving borrowing requests.");
-
 		}
-
 	}
-
-
 
 	public void loadRequests(BorrowingManager manager) {
 
-
-
 		File file = new File(REQUEST_FILE);
-
-
-
 		if (!file.exists()) {
-
 			return;
-
 		}
-
-
 
 		try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
 
-
-
 			String line;
-
-
 
 			while ((line = reader.readLine()) != null) {
 
-
-
 				String[] data = splitCSV(line);
 
-
-
 				if (data.length < 6) {
-
 					continue;
-
 				}
 
-
-
 				BorrowRequest request = new BorrowRequest(unquote(data[0]), unquote(data[1]), unquote(data[2]),
-
 						unquote(data[3]));
-
-
 
 				request.setStatus(unquote(data[4]));
 
-
-
 				String itemsData = unquote(data[5]);
-
-
 
 				if (!itemsData.isEmpty()) {
 
-
-
 					String[] items = itemsData.split(";");
-
-
 
 					for (String itemData : items) {
 
-
-
 						BorrowRequestItem item = deserializeItem(itemData);
 
-
-
 						if (item != null) {
-
 							request.addItem(item);
-
 						}
-
 					}
-
 				}
 
-
-
 				manager.restoreRequest(request);
-
 			}
 
-
-
 		} catch (IOException | NumberFormatException e) {
-
 			System.out.println("Error loading borrowing requests.");
-
 		}
-
 	}
 
 
