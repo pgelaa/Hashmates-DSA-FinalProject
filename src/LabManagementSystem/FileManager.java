@@ -1,209 +1,108 @@
 package LabManagementSystem;
 
-
-
 import java.io.*;
-
 import java.util.*;
-
 import java.nio.charset.StandardCharsets;
-
-
 
 public class FileManager {
 
-
-
 	private static final String EQUIPMENT_FILE = "equipment.csv";
-
 	private static final String REQUEST_FILE = "requests.csv";
-
 	private static final String TRANSACTION_FILE = "transactions.csv";
-
 	private static final String EQUIPMENT_VERSION_FILE = "equipment_v2.marker";
-
-
 
 	public void saveEquipment(EquipmentManager manager) {
 
-
-
 		try (PrintWriter writer = new PrintWriter(new FileWriter(EQUIPMENT_FILE))) {
-
-
 
 			for (Equipment equipment : manager.getAllEquipment()) {
 
-
-
 				writer.println(csvField(equipment.getEquipmentID()) + "," + csvField(equipment.getName()) + ","
-
 						+ csvField(equipment.getCategory()) + "," + csvField(equipment.getDescription()) + ","
-
 						+ equipment.getTotalQuantity() + "," + equipment.getAvailableQuantity() + ","
-
 						+ equipment.getBorrowedQuantity() + "," + equipment.getDamagedQuantity());
-
 			}
 
-
-
 		} catch (IOException e) {
-
 			System.out.println("Error saving equipment records.");
-
 		}
-
 	}
 
-
-
 	public void loadEquipment(EquipmentManager manager) {
-
-
 
 		File marker = new File(EQUIPMENT_VERSION_FILE);
 
 
-
-		// ONE-TIME UPDATE TO THE NEW 30 EQUIPMENT
-
 		if (!marker.exists()) {
 
-
-
 			System.out.println("\nUpdating equipment inventory...");
-
 			System.out.println("Loading the new 30 equipment records...");
 
-
-
 			loadSampleEquipment(manager);
-
 			saveEquipment(manager);
-
-
 
 			File equipmentFile = new File(EQUIPMENT_FILE);
 
-
-
 			if (equipmentFile.exists() && equipmentFile.length() > 0) {
 
-
-
 				try (PrintWriter writer = new PrintWriter(marker)) {
-
 					writer.println("Version 2 - 30 Equipment Records");
 
-
-
 				} catch (IOException e) {
-
 					System.out.println("Error creating equipment update marker.");
-
 				}
 
-
-
 				System.out.println("Equipment inventory updated successfully!");
-
 			}
 
-
-
 			return;
-
 		}
 
 
 
-		// LOAD EXISTING EQUIPMENT AFTER THE ONE-TIME UPDATE
-
 		File file = new File(EQUIPMENT_FILE);
-
-
 
 		if (file.exists()) {
 
-
-
 			try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-
-
 
 				String line;
 
-
-
 				while ((line = reader.readLine()) != null) {
-
-
 
 					String[] data = splitCSV(line);
 
-
-
 					if (data.length < 8) {
-
 						continue;
 
 					}
 
-
-
 					Equipment equipment = new Equipment(unquote(data[0]), unquote(data[1]), unquote(data[2]),
-
 							unquote(data[3]), Integer.parseInt(data[4]));
 
-
-
 					equipment.setAvailableQuantity(Integer.parseInt(data[5]));
-
 					equipment.setBorrowedQuantity(Integer.parseInt(data[6]));
-
 					equipment.setDamagedQuantity(Integer.parseInt(data[7]));
 
-
-
 					manager.addEquipment(equipment);
-
 				}
 
-
-
 			} catch (IOException | NumberFormatException e) {
-
 				System.out.println("Error loading equipment records.");
-
 			}
-
 		}
 
-
-
-		// LOAD SAMPLE EQUIPMENT IF NO RECORDS EXIST
 
 		if (manager.getAllEquipment().isEmpty()) {
 
-
-
 			System.out.println("\nNo existing equipment records found.");
-
 			System.out.println("Loading sample equipment records...");
 
-
-
 			loadSampleEquipment(manager);
-
 			saveEquipment(manager);
 
-
-
 			System.out.println("Sample equipment records loaded successfully!");
-
 		}
-
 	}
 
 
