@@ -1267,7 +1267,7 @@ public class Main extends JFrame {
                 "Available Units",
                 availableUnitsValue
         ));
-        
+
         metricContainer.add(dashboardMetric(
                 "Fully Borrowed Equipment",
                 fullyBorrowedValue
