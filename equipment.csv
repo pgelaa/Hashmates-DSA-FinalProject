@@ -1,30 +1,30 @@
-"EQ030","Clay Triangle","Laboratory Hardware","Supports crucibles during heating",5,5,0,0
-"EQ010","Volumetric Pipette","Glassware","Used for measuring and transferring precise liquid volumes",6,6,0,0
-"EQ012","Glass Stirring Rod","Glassware","Used for stirring laboratory solutions",20,20,0,0
-"EQ011","Dropper (Pipette Dropper)","Laboratory Tools","Used for transferring small amounts of liquid",15,15,0,0
-"EQ014","Analytical Balance","Measuring Equipment","Used for accurately measuring mass",5,5,0,0
-"EQ013","Thermometer","Measuring Equipment","Used for measuring temperature",20,20,0,0
-"EQ016","Bunsen Burner","Heating Equipment","Laboratory heating device",10,10,0,0
-"EQ015","Triple Beam Balance","Measuring Equipment","Used for measuring the mass of objects",5,5,0,0
-"EQ018","Crucible","Ceramic Ware","Used for heating substances at high temperatures",5,5,0,0
-"EQ017","Hot Plate","Heating Equipment","Used for heating laboratory substances",5,5,0,0
-"EQ019","Evaporating Dish","Ceramic Ware","Used for evaporating liquids",6,6,0,0
-"EQ021","Tripod Stand","Laboratory Hardware","Supports containers during heating",5,5,0,0
-"EQ020","Wire Gauze","Laboratory Hardware","Supports glassware during heating",15,15,0,0
-"EQ001","Beaker","Glassware","Laboratory glass container",30,30,0,0
-"EQ023","Safety Goggles","PPE","Protects the eyes during laboratory activities",20,20,0,0
-"EQ022","Compound Microscope","Laboratory Equipment","Used for viewing small specimens",5,5,0,0
-"EQ003","Graduated Cylinder","Glassware","Used for measuring liquid volume",20,20,0,0
-"EQ025","Test Tube Rack","Laboratory Hardware","Used for holding multiple test tubes upright",5,5,0,0
-"EQ002","Test Tube","Glassware","Glass tube used for laboratory experiments",30,30,0,0
-"EQ024","Test Tube Holder","Laboratory Tools","Used for holding individual test tubes",30,30,0,0
-"EQ005","Volumetric Flask","Glassware","Used for preparing accurate solution volumes",15,15,0,0
-"EQ027","Spatula","Laboratory Tools","Used for transferring small amounts of solid substances",20,20,0,0
-"EQ004","Erlenmeyer Flask","Glassware","Conical laboratory flask",15,15,0,0
-"EQ026","Mortar and Pestle","Ceramic Ware","Used for grinding and crushing solid substances",10,10,0,0
-"EQ007","Watch Glass","Glassware","Used for holding small samples or covering beakers",15,15,0,0
-"EQ029","Wash Bottle","Laboratory Tools","Used for dispensing distilled water",15,15,0,0
-"EQ006","Florence Flask","Glassware","Round-bottom flask used for heating liquids",15,15,0,0
-"EQ028","Tongs","Laboratory Tools","Used for handling laboratory equipment",15,15,0,0
-"EQ009","Burette","Glassware","Used for accurately dispensing measured liquid volumes",5,5,0,0
-"EQ008","Glass Funnel","Glassware","Used for transferring liquids",15,15,0,0
+"EQ030","Clay Triangle","Laboratory Hardware","Used to support a crucible over a flame during high-temperature heating",5,5,0,0
+"EQ010","Volumetric Pipette","Glassware","Used to measure and transfer one exact volume of liquid",6,6,0,0
+"EQ012","Glass Stirring Rod","Glassware","Used for mixing solutions and guiding liquids when pouring",20,20,0,0
+"EQ011","Dropper (Pipette Dropper)","Laboratory Tools","Used to transfer small amounts of liquid one drop at a time",15,15,0,0
+"EQ014","Analytical Balance","Measuring Equipment","Used to measure small amounts of substances with high precision",5,5,0,0
+"EQ013","Thermometer","Measuring Equipment","Used to measure the temperature of substances during heating and cooling experiments",20,20,0,0
+"EQ016","Bunsen Burner","Heating Equipment","Used to provide an open flame for heating substances and laboratory materials",10,10,0,0
+"EQ015","Triple Beam Balance","Measuring Equipment","Used to measure the mass of solid objects and laboratory samples",5,5,0,0
+"EQ018","Crucible","Ceramic Ware","Used for heating small amounts of solid substances at very high temperatures",5,5,0,0
+"EQ017","Hot Plate","Heating Equipment","Used to heat liquids and solutions without an open flame",5,5,0,0
+"EQ019","Evaporating Dish","Ceramic Ware","Used to evaporate liquids from solutions and recover dissolved solids",6,6,0,0
+"EQ021","Tripod Stand","Laboratory Hardware","Used to support containers above a Bunsen burner during heating",5,5,0,0
+"EQ020","Wire Gauze","Laboratory Hardware","Used to support glassware and distribute heat evenly during heating",15,15,0,0
+"EQ001","Beaker","Glassware","Used for holding, mixing, and heating liquids during laboratory experiments",30,30,0,0
+"EQ023","Safety Goggles","PPE","Used to protect the eyes from chemical splashes and flying particles",20,20,0,0
+"EQ022","Compound Microscope","Laboratory Equipment","Used to magnify and observe tiny specimens such as cells and microorganisms",5,5,0,0
+"EQ003","Graduated Cylinder","Glassware","Used to measure liquid volumes accurately using its marked scale",20,20,0,0
+"EQ025","Test Tube Rack","Laboratory Hardware","Used to keep multiple test tubes upright and organized during experiments",5,5,0,0
+"EQ002","Test Tube","Glassware","Used for holding, mixing, and heating small amounts of substances during experiments",30,30,0,0
+"EQ024","Test Tube Holder","Laboratory Tools","Used to grip test tubes safely, especially when heating them",30,30,0,0
+"EQ005","Volumetric Flask","Glassware","Used to prepare solutions with an exact volume and concentration",15,15,0,0
+"EQ027","Spatula","Laboratory Tools","Used to scoop and transfer small amounts of solid chemicals",20,20,0,0
+"EQ004","Erlenmeyer Flask","Glassware","Used for mixing and heating solutions. Its narrow neck helps prevent spills when swirling liquids",15,15,0,0
+"EQ026","Mortar and Pestle","Ceramic Ware","Used to crush and grind solid substances into smaller particles or powder",10,10,0,0
+"EQ007","Watch Glass","Glassware","Used for holding small samples, covering beakers, or evaporating small amounts of liquid",15,15,0,0
+"EQ029","Wash Bottle","Laboratory Tools","Used to dispense distilled water for rinsing glassware and washing laboratory samples",15,15,0,0
+"EQ006","Florence Flask","Glassware","Used for heating and boiling liquids during laboratory experiments",15,15,0,0
+"EQ028","Tongs","Laboratory Tools","Used to grip and transfer hot laboratory equipment and containers",15,15,0,0
+"EQ009","Burette","Glassware","Used to dispense precise amounts of liquid, especially during titration experiments",5,5,0,0
+"EQ008","Glass Funnel","Glassware","Used for transferring liquids into narrow containers and filtering mixtures with filter paper",15,15,0,0
