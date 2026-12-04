@@ -1,3 +1,4 @@
+
 package LabManagementSystem;
 
 import java.io.*;
@@ -32,6 +33,7 @@ public class FileManager {
 
 		File marker = new File(EQUIPMENT_VERSION_FILE);
 
+		// ONE-TIME UPDATE TO THE NEW 30 EQUIPMENT
 
 		if (!marker.exists()) {
 
@@ -58,7 +60,7 @@ public class FileManager {
 			return;
 		}
 
-
+		// LOAD EXISTING EQUIPMENT AFTER THE ONE-TIME UPDATE
 
 		File file = new File(EQUIPMENT_FILE);
 
@@ -74,7 +76,6 @@ public class FileManager {
 
 					if (data.length < 8) {
 						continue;
-
 					}
 
 					Equipment equipment = new Equipment(unquote(data[0]), unquote(data[1]), unquote(data[2]),
@@ -92,6 +93,7 @@ public class FileManager {
 			}
 		}
 
+		// LOAD SAMPLE EQUIPMENT IF NO RECORDS EXIST
 
 		if (manager.getAllEquipment().isEmpty()) {
 
@@ -105,7 +107,6 @@ public class FileManager {
 		}
 	}
 
-
 	private void loadSampleEquipment(EquipmentManager manager) {
 
 		manager.addEquipment(new Equipment("EQ001", "Beaker", "Glassware",
@@ -118,7 +119,8 @@ public class FileManager {
 				"Used to measure liquid volumes accurately using its marked scale.", 20));
 
 		manager.addEquipment(new Equipment("EQ004", "Erlenmeyer Flask", "Glassware",
-				"Used for mixing and heating solutions. Its narrow neck helps prevent spills when swirling liquids.", 15));
+				"Used for mixing and heating solutions. Its narrow neck helps prevent spills when swirling liquids.",
+				15));
 
 		manager.addEquipment(new Equipment("EQ005", "Volumetric Flask", "Glassware",
 				"Used to prepare solutions with an exact volume and concentration.", 15));
@@ -163,7 +165,7 @@ public class FileManager {
 				"Used for heating small amounts of solid substances at very high temperatures.", 5));
 
 		manager.addEquipment(new Equipment("EQ019", "Evaporating Dish", "Ceramic Ware",
-    			"Used to evaporate liquids from solutions and recover dissolved solids.", 6));
+				"Used to evaporate liquids from solutions and recover dissolved solids.", 6));
 
 		manager.addEquipment(new Equipment("EQ020", "Wire Gauze", "Laboratory Hardware",
 				"Used to support glassware and distribute heat evenly during heating.", 15));
@@ -196,10 +198,8 @@ public class FileManager {
 				"Used to dispense distilled water for rinsing glassware and washing laboratory samples.", 15));
 
 		manager.addEquipment(new Equipment("EQ030", "Clay Triangle", "Laboratory Hardware",
-    			"Used to support a crucible over a flame during high-temperature heating.", 5));
+				"Used to support a crucible over a flame during high-temperature heating.", 5));
 	}
-
-
 
 	public void saveRequests(BorrowingManager manager) {
 
@@ -231,6 +231,7 @@ public class FileManager {
 	public void loadRequests(BorrowingManager manager) {
 
 		File file = new File(REQUEST_FILE);
+
 		if (!file.exists()) {
 			return;
 		}
@@ -276,299 +277,155 @@ public class FileManager {
 		}
 	}
 
-
-
 	public void saveTransactions(TransactionManager manager) {
-
-
 
 		try (PrintWriter writer = new PrintWriter(new FileWriter(TRANSACTION_FILE))) {
 
-
-
 			for (Transaction transaction : manager.getAllTransactions()) {
-
-
 
 				StringBuilder itemsData = new StringBuilder();
 
-
-
 				for (BorrowRequestItem item : transaction.getRequest().getItems()) {
 
-
-
 					if (itemsData.length() > 0) {
-
 						itemsData.append(";");
-
 					}
 
-
-
 					itemsData.append(serializeItem(item));
-
 				}
 
-
-
 				writer.println(csvField(transaction.getTransactionID()) + ","
-
 						+ csvField(transaction.getRequest().getRequestID()) + ","
-
 						+ csvField(transaction.getRequest().getStudentID()) + ","
-
 						+ csvField(transaction.getRequest().getStudentName()) + ","
-
 						+ csvField(transaction.getRequest().getRequestDate()) + ","
-
-						+ csvField(transaction.getTransactionDate()) + "," + csvField(transaction.getReturnDate()) + ","
-
-						+ csvField(transaction.getStatus()) + "," + csvField(itemsData.toString()));
-
+						+ csvField(transaction.getTransactionDate()) + ","
+						+ csvField(transaction.getReturnDate()) + ","
+						+ csvField(transaction.getStatus()) + ","
+						+ csvField(itemsData.toString()));
 			}
 
-
-
 		} catch (IOException e) {
-
 			System.out.println("Error saving transaction records.");
-
 		}
-
 	}
-
-
 
 	public void loadTransactions(BorrowingManager manager) {
 
-
-
 		File file = new File(TRANSACTION_FILE);
 
-
-
 		if (!file.exists()) {
-
 			return;
-
 		}
-
-
 
 		try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
 
-
-
 			String line;
-
-
 
 			while ((line = reader.readLine()) != null) {
 
-
-
 				String[] data = splitCSV(line);
 
-
-
 				if (data.length < 9) {
-
 					continue;
-
 				}
-
-
 
 				if (unquote(data[0]).trim().equalsIgnoreCase("TransactionID")
-
 						|| unquote(data[0]).trim().equalsIgnoreCase("TRANSACTION ID")) {
-
 					continue;
-
 				}
 
-
-
 				BorrowRequest transactionRequest = new BorrowRequest(unquote(data[1]), unquote(data[2]),
-
 						unquote(data[3]), unquote(data[4]));
-
-
 
 				String itemsData = unquote(data[8]);
 
-
-
 				if (!itemsData.isEmpty()) {
-
-
 
 					String[] items = itemsData.split(";");
 
-
-
 					for (String itemData : items) {
-
-
 
 						BorrowRequestItem item = deserializeItem(itemData);
 
-
-
 						if (item != null) {
-
 							transactionRequest.addItem(item);
-
 						}
-
 					}
-
 				}
-
-
 
 				Transaction transaction = new Transaction(unquote(data[0]), transactionRequest, unquote(data[5]));
 
-
-
 				transaction.setReturnDate(unquote(data[6]));
-
 				transaction.setStatus(unquote(data[7]));
 
-
-
 				manager.getTransactionManager().addTransaction(transaction);
-
 			}
 
-
-
 		} catch (IOException | NumberFormatException e) {
-
 			System.out.println("Error loading transaction records.");
-
 		}
-
 	}
-
-
 
 	// SAVE EQUIPMENT NAME ALONG WITH THE EXISTING ITEM INFORMATION
 
 	private String serializeItem(BorrowRequestItem item) {
 
-
-
 		String equipmentName = item.getEquipmentName() == null ? ""
-
 				: Base64.getEncoder().encodeToString(item.getEquipmentName().getBytes(StandardCharsets.UTF_8));
 
-
-
 		return item.getEquipmentID() + ":" + item.getQuantity() + ":" + item.getApprovalStatus() + ":"
-
 				+ (item.getReturnCondition() == null ? "" : item.getReturnCondition()) + "|"
-
 				+ (item.getRejectionReason() == null ? "" : item.getRejectionReason()) + "|" + equipmentName;
-
 	}
-
-
 
 	// LOAD BOTH OLD AND NEW ITEM RECORD FORMATS
 
 	private BorrowRequestItem deserializeItem(String itemData) {
 
-
-
 		String[] parts = itemData.split(":", 4);
 
-
-
 		if (parts.length < 3) {
-
 			return null;
-
 		}
-
-
 
 		BorrowRequestItem item = new BorrowRequestItem(parts[0], Integer.parseInt(parts[1]));
 
-
-
 		item.setApprovalStatus(parts[2]);
-
-
 
 		if (parts.length == 4) {
 
-
-
 			String[] metadata = parts[3].split("\\|", -1);
 
-
-
 			if (metadata.length > 0 && !metadata[0].isEmpty()) {
-
 				item.setReturnCondition(metadata[0]);
-
 			}
-
-
 
 			if (metadata.length > 1 && !metadata[1].isEmpty()) {
-
 				item.setRejectionReason(metadata[1]);
-
 			}
-
-
 
 			if (metadata.length > 2 && !metadata[2].isEmpty()) {
 
-
-
 				String equipmentName = new String(Base64.getDecoder().decode(metadata[2]), StandardCharsets.UTF_8);
 
-
-
 				item.setEquipmentName(equipmentName);
-
 			}
-
 		}
 
-
-
 		return item;
-
 	}
-
-
 
 	private String csvField(String value) {
 
-
-
 		if (value == null) {
-
 			value = "";
-
 		}
 
-
-
 		return "\"" + value.replace("\"", "\"\"") + "\"";
-
 	}
 
-
-
 	private String[] splitCSV(String line) {
-
-
 
 		List<String> fields = new ArrayList<>();
 
@@ -576,72 +433,38 @@ public class FileManager {
 
 		boolean insideQuotes = false;
 
-
-
 		for (int i = 0; i < line.length(); i++) {
-
-
 
 			char character = line.charAt(i);
 
-
-
 			if (character == '"') {
-
-
 
 				if (insideQuotes && i + 1 < line.length() && line.charAt(i + 1) == '"') {
 
 					current.append('"');
-
 					i++;
 
-
-
 				} else {
-
 					insideQuotes = !insideQuotes;
-
 				}
-
-
 
 			} else if (character == ',' && !insideQuotes) {
 
-
-
 				fields.add(current.toString());
-
 				current.setLength(0);
 
-
-
 			} else {
-
 				current.append(character);
-
 			}
-
 		}
-
-
 
 		fields.add(current.toString());
 
-
-
 		return fields.toArray(new String[0]);
-
 	}
-
-
 
 	private String unquote(String value) {
 
 		return value == null ? "" : value;
-
 	}
-
 }
-
-			

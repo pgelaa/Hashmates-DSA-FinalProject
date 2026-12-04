@@ -11,7 +11,6 @@ public class Equipment {
 	private int availableQuantity;
 	private int borrowedQuantity;
 	private int damagedQuantity;
-	
 
 	public Equipment(String equipmentID, String name, String category, String description, int totalQuantity) {
 

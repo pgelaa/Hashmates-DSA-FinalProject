@@ -11,7 +11,7 @@
 "EQ019","Evaporating Dish","Ceramic Ware","Used to evaporate liquids from solutions and recover dissolved solids",6,6,0,0
 "EQ021","Tripod Stand","Laboratory Hardware","Used to support containers above a Bunsen burner during heating",5,5,0,0
 "EQ020","Wire Gauze","Laboratory Hardware","Used to support glassware and distribute heat evenly during heating",15,15,0,0
-"EQ001","Beaker","Glassware","Used for holding, mixing, and heating liquids during laboratory experiments",30,30,0,0
+"EQ001","Beaker","Glassware","Used for holding, mixing, and heating liquids during laboratory experiments",30,29,0,1
 "EQ023","Safety Goggles","PPE","Used to protect the eyes from chemical splashes and flying particles",20,20,0,0
 "EQ022","Compound Microscope","Laboratory Equipment","Used to magnify and observe tiny specimens such as cells and microorganisms",5,5,0,0
 "EQ003","Graduated Cylinder","Glassware","Used to measure liquid volumes accurately using its marked scale",20,20,0,0

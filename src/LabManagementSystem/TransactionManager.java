@@ -97,13 +97,11 @@ public class TransactionManager {
         }
 
         if (allReturned) {
-    transaction.setStatus("Returned");
-    transaction.setReturnDate(
-        LocalDate.now().format(
-            DateTimeFormatter.ofPattern("MM/dd/yyyy")
-        )
-    );
-}
+            transaction.setStatus("Returned");
+            transaction.setReturnDate(
+                    LocalDate.now().format(
+                            DateTimeFormatter.ofPattern("MM/dd/yyyy")));
+        }
 
         return true;
     }
@@ -133,4 +131,3 @@ public class TransactionManager {
         }
     }
 }
-
