@@ -1,21 +1,21 @@
 package LabManagementSystem;
 
-import java.util.HashMap;
 import java.util.Collection;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class TransactionManager {
 
-    private HashMap<String, Transaction> transactions;
+    private HashTable<String, Transaction> transactions;
     private int transactionCounter;
 
     public TransactionManager() {
-        transactions = new HashMap<>();
+        transactions = new HashTable<>();
         transactionCounter = 1;
     }
 
     public String generateTransactionID() {
+
         String id;
 
         do {
@@ -26,7 +26,9 @@ public class TransactionManager {
     }
 
     public boolean addTransaction(Transaction transaction) {
-        if (transaction == null || transactions.containsKey(transaction.getTransactionID())) {
+
+        if (transaction == null
+                || transactions.containsKey(transaction.getTransactionID())) {
             return false;
         }
 
@@ -44,7 +46,11 @@ public class TransactionManager {
         return transactions.values();
     }
 
-    public boolean recordItemReturn(String transactionID, String equipmentID, int goodQuantity, int damagedQuantity,
+    public boolean recordItemReturn(
+            String transactionID,
+            String equipmentID,
+            int goodQuantity,
+            int damagedQuantity,
             EquipmentManager equipmentManager) {
 
         Transaction transaction = transactions.get(transactionID);
@@ -57,6 +63,7 @@ public class TransactionManager {
         BorrowRequestItem selectedItem = null;
 
         for (BorrowRequestItem item : request.getItems()) {
+
             if (item.getEquipmentID().equalsIgnoreCase(equipmentID)) {
                 selectedItem = item;
                 break;
@@ -69,7 +76,9 @@ public class TransactionManager {
 
         int borrowedQuantity = selectedItem.getQuantity();
 
-        if (goodQuantity < 0 || damagedQuantity < 0 || goodQuantity + damagedQuantity != borrowedQuantity) {
+        if (goodQuantity < 0
+                || damagedQuantity < 0
+                || goodQuantity + damagedQuantity != borrowedQuantity) {
             return false;
         }
 
@@ -79,17 +88,22 @@ public class TransactionManager {
             return false;
         }
 
-        equipment.setBorrowedQuantity(equipment.getBorrowedQuantity() - borrowedQuantity);
+        equipment.setBorrowedQuantity(
+                equipment.getBorrowedQuantity() - borrowedQuantity);
 
-        equipment.setAvailableQuantity(equipment.getAvailableQuantity() + goodQuantity);
+        equipment.setAvailableQuantity(
+                equipment.getAvailableQuantity() + goodQuantity);
 
-        equipment.setDamagedQuantity(equipment.getDamagedQuantity() + damagedQuantity);
+        equipment.setDamagedQuantity(
+                equipment.getDamagedQuantity() + damagedQuantity);
 
-        selectedItem.setReturnCondition("Good: " + goodQuantity + ", Damaged: " + damagedQuantity);
+        selectedItem.setReturnCondition(
+                "Good: " + goodQuantity + ", Damaged: " + damagedQuantity);
 
         boolean allReturned = true;
 
         for (BorrowRequestItem item : request.getItems()) {
+
             if (item.getReturnCondition() == null) {
                 allReturned = false;
                 break;
@@ -97,7 +111,9 @@ public class TransactionManager {
         }
 
         if (allReturned) {
+
             transaction.setStatus("Returned");
+
             transaction.setReturnDate(
                     LocalDate.now().format(
                             DateTimeFormatter.ofPattern("MM/dd/yyyy")));
@@ -107,27 +123,41 @@ public class TransactionManager {
     }
 
     public void updateTransactionCounter(String transactionID) {
+
         try {
+
             if (transactionID.startsWith("TRX")) {
+
                 int number = Integer.parseInt(transactionID.substring(3));
 
                 if (number >= transactionCounter) {
                     transactionCounter = number + 1;
                 }
             }
+
         } catch (NumberFormatException e) {
             System.out.println("Invalid transaction ID.");
         }
     }
 
     public void displayAllTransactions() {
+
         System.out.println("\nTRANSACTION ID\tSTUDENT NAME\tDATE\t\tSTATUS");
 
         for (Transaction transaction : transactions.values()) {
+
             BorrowRequest request = transaction.getRequest();
 
-            System.out.println(transaction.getTransactionID() + "\t\t" + request.getStudentName() + "\t"
-                    + transaction.getTransactionDate() + "\t" + transaction.getStatus());
-        }
+            System.out.println(
+                    transaction.getTransactionID() + "\t\t"
+                    + request.getStudentName() + "\t"
+                    + transaction.getTransactionDate() + "\t"
+                    + transaction.getStatus());
+         }
     }
 }
+
+
+
+
+
