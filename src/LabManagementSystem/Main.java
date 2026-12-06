@@ -28,7 +28,7 @@ public class Main extends JFrame {
     private final Color SELECTED_BLUE = new Color(43, 62, 86);
 
     private String currentStudentName = "";
-private String currentStudentID = "";
+    private String currentStudentID = "";
 
     // PERSONNEL DASHBOARD DATA
     private DefaultTableModel pendingDashboardModel;
@@ -672,12 +672,8 @@ private String currentStudentID = "";
         inventoryTable.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
-<<<<<<< HEAD
                 if (e.getClickCount() != 1)
                     return;
-=======
-                if (e.getClickCount() != 1) return;
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
                 int row = inventoryTable.getSelectedRow();
 
@@ -953,12 +949,7 @@ private String currentStudentID = "";
         category.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel available = new JLabel(
-<<<<<<< HEAD
                 "Available Quantity: " + equipment.getAvailableQuantity());
-=======
-                "Available Quantity: " + equipment.getAvailableQuantity()
-        );
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         available.setFont(new Font("SansSerif", Font.BOLD, 13));
         available.setForeground(NAVY);
         available.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -971,12 +962,7 @@ private String currentStudentID = "";
         JTextArea description = new JTextArea(
                 equipmentDescription == null || equipmentDescription.trim().isEmpty()
                         ? "No description available."
-<<<<<<< HEAD
                         : equipmentDescription);
-=======
-                        : equipmentDescription
-        );
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
         description.setFont(new Font("SansSerif", Font.PLAIN, 13));
         description.setForeground(TEXT);
@@ -1087,7 +1073,9 @@ private String currentStudentID = "";
         combo.removeAllItems();
         combo.addItem("-- Select Equipment --");
         List<Equipment> list = new ArrayList<>(equipmentManager.getAllEquipment());
-        list.sort(Comparator.comparing(Equipment::getEquipmentID));
+        SortingAlgorithms.insertionSort(
+                list,
+                Comparator.comparing(Equipment::getEquipmentID));
         for (Equipment equipment : list) {
             combo.addItem(equipment.getEquipmentID() + " - " + equipment.getName());
         }
@@ -1100,7 +1088,9 @@ private String currentStudentID = "";
         model.setRowCount(0);
         String search = keyword == null ? "" : keyword.trim().toLowerCase();
         List<Equipment> list = new ArrayList<>(equipmentManager.getAllEquipment());
-        list.sort(Comparator.comparing(Equipment::getEquipmentID));
+        SortingAlgorithms.insertionSort(
+                list,
+                Comparator.comparing(Equipment::getEquipmentID));
         for (Equipment equipment : list) {
             if (equipment.getEquipmentID().toLowerCase().contains(search)
                     || equipment.getName().toLowerCase().contains(search)) {
@@ -1131,10 +1121,7 @@ private String currentStudentID = "";
         JPanel page = pagePanel();
         page.setLayout(new BorderLayout(0, 0));
 
-<<<<<<< HEAD
         // MAIN SIDEBAR
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         JPanel sidebar = new JPanel();
         sidebar.setBackground(new Color(25, 42, 75));
         sidebar.setPreferredSize(new Dimension(215, 0));
@@ -1181,21 +1168,12 @@ private String currentStudentID = "";
         });
         sidebar.add(logout);
 
-<<<<<<< HEAD
         // DASHBOARD CONTENT
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         JPanel mainContent = new JPanel(new BorderLayout(0, 18));
         mainContent.setOpaque(false);
         mainContent.setBorder(new EmptyBorder(25, 25, 25, 25));
 
-<<<<<<< HEAD
-        // HEADER
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         JPanel header = new JPanel(new BorderLayout());
-        header.setOpaque(false);
-
         JPanel headingPanel = new JPanel();
         headingPanel.setOpaque(false);
         headingPanel.setLayout(new BoxLayout(headingPanel, BoxLayout.Y_AXIS));
@@ -1215,10 +1193,7 @@ private String currentStudentID = "";
         header.add(headingPanel, BorderLayout.WEST);
         mainContent.add(header, BorderLayout.NORTH);
 
-<<<<<<< HEAD
         // STATISTICS
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         int equipmentCount = equipmentManager.getAllEquipment().size();
 
         int pendingCount = 0;
@@ -1232,12 +1207,8 @@ private String currentStudentID = "";
                 }
             }
 
-<<<<<<< HEAD
             if (hasPending)
                 pendingCount++;
-=======
-            if (hasPending) pendingCount++;
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         }
 
         int activeCount = 0;
@@ -1253,41 +1224,22 @@ private String currentStudentID = "";
         statsPanel.add(personnelStatCard(
                 "Equipment Records",
                 String.valueOf(equipmentCount),
-<<<<<<< HEAD
                 "Total registered equipment"));
-=======
-                "Total registered equipment"
-        ));
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
         statsPanel.add(personnelStatCard(
                 "Pending Requests",
                 String.valueOf(pendingCount),
-<<<<<<< HEAD
                 "Requests awaiting review"));
-=======
-                "Requests awaiting review"
-        ));
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
         statsPanel.add(personnelStatCard(
                 "Active Transactions",
                 String.valueOf(activeCount),
-<<<<<<< HEAD
                 "Currently borrowed transactions"));
 
         // CENTER CONTENT
-=======
-                "Currently borrowed transactions"
-        ));
-
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         JPanel center = new JPanel(new BorderLayout(0, 18));
         center.setOpaque(false);
         center.add(statsPanel, BorderLayout.NORTH);
-
-<<<<<<< HEAD
-        // ACTION CENTER
 
         // ACTION CENTER
         JPanel actionCenter = new JPanel(new GridLayout(2, 2, 15, 15));
@@ -1296,28 +1248,14 @@ private String currentStudentID = "";
         // 1. PENDING REQUESTS
         pendingDashboardModel = tableModel(
                 "Request ID", "Student", "Pending Items", "Date");
-=======
-        JPanel actionCenter = new JPanel(new GridLayout(2, 2, 15, 15));
-        actionCenter.setOpaque(false);
-
-        pendingDashboardModel = tableModel(
-                "Request ID", "Student", "Pending Items", "Date"
-        );
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
         JTable pendingTable = styledTable(pendingDashboardModel);
 
         JPanel pendingPanel = dashboardTablePanel(
                 "Pending Requests",
-<<<<<<< HEAD
                 pendingTable);
 
         // 2. EQUIPMENT AVAILABILITY
-=======
-                pendingTable
-        );
-
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         JPanel inventoryPanel = whiteCard();
         inventoryPanel.setLayout(new BorderLayout(8, 12));
 
@@ -1334,7 +1272,6 @@ private String currentStudentID = "";
 
         metricContainer.add(dashboardMetric(
                 "Available Units",
-<<<<<<< HEAD
                 availableUnitsValue));
 
         metricContainer.add(dashboardMetric(
@@ -1344,63 +1281,29 @@ private String currentStudentID = "";
         metricContainer.add(dashboardMetric(
                 "Low Stock (1-2 units)",
                 lowStockValue));
-=======
-                availableUnitsValue
-        ));
-
-        metricContainer.add(dashboardMetric(
-                "Fully Borrowed Equipment",
-                fullyBorrowedValue
-        ));
-
-        metricContainer.add(dashboardMetric(
-                "Low Stock (1-2 units)",
-                lowStockValue
-        ));
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
         inventoryPanel.add(inventoryHeading, BorderLayout.NORTH);
         inventoryPanel.add(metricContainer, BorderLayout.CENTER);
 
-<<<<<<< HEAD
         // 3. CURRENTLY BORROWED
         borrowedDashboardModel = tableModel(
                 "Transaction ID", "Student", "Equipment", "Quantity");
-=======
-        borrowedDashboardModel = tableModel(
-                "Transaction ID", "Student", "Equipment", "Quantity"
-        );
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
         JTable borrowedTable = styledTable(borrowedDashboardModel);
 
         JPanel borrowedPanel = dashboardTablePanel(
                 "Currently Borrowed",
-<<<<<<< HEAD
                 borrowedTable);
 
         // 4. RECENT TRANSACTIONS
         recentDashboardModel = tableModel(
                 "Transaction ID", "Student", "Borrow Date", "Return Date", "Status");
-=======
-                borrowedTable
-        );
-
-        recentDashboardModel = tableModel(
-                "Transaction ID", "Student", "Borrow Date", "Return Date", "Status"
-        );
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
         JTable recentTable = styledTable(recentDashboardModel);
 
         JPanel recentPanel = dashboardTablePanel(
                 "Recent Transactions",
-<<<<<<< HEAD
                 recentTable);
-=======
-                recentTable
-        );
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
         actionCenter.add(pendingPanel);
         actionCenter.add(inventoryPanel);
@@ -1414,10 +1317,7 @@ private String currentStudentID = "";
         page.add(sidebar, BorderLayout.WEST);
         page.add(mainContent, BorderLayout.CENTER);
 
-<<<<<<< HEAD
         // SIDEBAR ACTIONS
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         equipmentBtn.addActionListener(e -> manageEquipment());
         requestsBtn.addActionListener(e -> reviewRequests());
         returnsBtn.addActionListener(e -> recordReturns());
@@ -1426,10 +1326,7 @@ private String currentStudentID = "";
         return page;
     }
 
-<<<<<<< HEAD
     // SIDEBAR BUTTON
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
     private JButton personnelNavButton(String text) {
         JButton btn = new JButton(text);
 
@@ -1452,10 +1349,7 @@ private String currentStudentID = "";
         return btn;
     }
 
-<<<<<<< HEAD
     // STATISTICS CARD
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
     private JPanel personnelStatCard(String title, String value, String description) {
         JPanel card = whiteCard();
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
@@ -1482,10 +1376,7 @@ private String currentStudentID = "";
         return card;
     }
 
-<<<<<<< HEAD
     // DASHBOARD TABLE PANEL
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
     private JPanel dashboardTablePanel(String title, JTable table) {
         JPanel panel = whiteCard();
         panel.setLayout(new BorderLayout(0, 10));
@@ -1499,10 +1390,7 @@ private String currentStudentID = "";
         return panel;
     }
 
-<<<<<<< HEAD
     // DASHBOARD INVENTORY METRIC
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
     private JPanel dashboardMetric(String title, JLabel value) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(new Color(242, 247, 250));
@@ -1521,17 +1409,11 @@ private String currentStudentID = "";
         return panel;
     }
 
-<<<<<<< HEAD
     // REFRESH PERSONNEL DASHBOARD
     private void refreshPersonnelDashboard() {
 
         if (pendingDashboardModel == null)
             return;
-=======
-    private void refreshPersonnelDashboard() {
-
-        if (pendingDashboardModel == null) return;
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
         pendingDashboardModel.setRowCount(0);
         borrowedDashboardModel.setRowCount(0);
@@ -1541,10 +1423,7 @@ private String currentStudentID = "";
         int fullyBorrowed = 0;
         int lowStock = 0;
 
-<<<<<<< HEAD
         // EQUIPMENT AVAILABILITY
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         for (Equipment eq : equipmentManager.getAllEquipment()) {
 
             int available = eq.getAvailableQuantity();
@@ -1564,10 +1443,7 @@ private String currentStudentID = "";
         fullyBorrowedValue.setText(String.valueOf(fullyBorrowed));
         lowStockValue.setText(String.valueOf(lowStock));
 
-<<<<<<< HEAD
         // PENDING REQUESTS
-=======
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
         for (BorrowRequest request : borrowingManager.getAllRequests()) {
 
             int pendingItems = 0;
@@ -1579,11 +1455,7 @@ private String currentStudentID = "";
             }
 
             if (pendingItems > 0) {
-<<<<<<< HEAD
                 pendingDashboardModel.addRow(new Object[] {
-=======
-                pendingDashboardModel.addRow(new Object[]{
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
                         request.getRequestID(),
                         request.getStudentName(),
                         pendingItems,
@@ -1591,7 +1463,6 @@ private String currentStudentID = "";
                 });
             }
         }
-<<<<<<< HEAD
 
         // CURRENTLY BORROWED EQUIPMENT
         for (Transaction transaction : transactionManager.getAllTransactions()) {
@@ -1620,10 +1491,10 @@ private String currentStudentID = "";
         // RECENT TRANSACTIONS
         List<Transaction> recentTransactions = new ArrayList<>(transactionManager.getAllTransactions());
 
-        recentTransactions.sort(
+        SortingAlgorithms.insertionSort(
+                recentTransactions,
                 Comparator.comparing(
                         (Transaction t) -> parseDashboardDate(t.getTransactionDate())).reversed());
-
         int displayed = 0;
 
         for (Transaction transaction : recentTransactions) {
@@ -1701,115 +1572,6 @@ private String currentStudentID = "";
 
         return card;
     }
-=======
-        for (Transaction transaction : transactionManager.getAllTransactions()) {
-
-            if (!"Borrowed".equalsIgnoreCase(transaction.getStatus())) {
-                continue;
-            }
-
-            BorrowRequest request = transaction.getRequest();
-
-            for (BorrowRequestItem item : request.getItems()) {
-
-                if ("Approved".equalsIgnoreCase(item.getApprovalStatus())
-                        && item.getReturnCondition() == null) {
-
-                    borrowedDashboardModel.addRow(new Object[]{
-                            transaction.getTransactionID(),
-                            request.getStudentName(),
-                            requestItemName(item),
-                            item.getQuantity()
-                    });
-                }
-            }
-        }
-
-        List<Transaction> recentTransactions =
-                new ArrayList<>(transactionManager.getAllTransactions());
-
-        recentTransactions.sort(
-                Comparator.comparing(
-                        (Transaction t) -> parseDashboardDate(t.getTransactionDate())
-                ).reversed()
-        );
-
-        int displayed = 0;
-
-        for (Transaction transaction : recentTransactions) {
-
-            if (displayed >= 8) break;
-
-            BorrowRequest request = transaction.getRequest();
-
-            recentDashboardModel.addRow(new Object[]{
-                    transaction.getTransactionID(),
-                    request.getStudentName(),
-                    transaction.getTransactionDate(),
-                    transaction.getReturnDate() == null
-                            ? "—" : transaction.getReturnDate(),
-                    transaction.getStatus()
-            });
-
-            displayed++;
-        }
-    }
-
-    private java.time.LocalDate parseDashboardDate(String date) {
-        try {
-            return java.time.LocalDate.parse(
-                    date,
-                    java.time.format.DateTimeFormatter.ofPattern("MM/dd/yyyy")
-            );
-        } catch (Exception e) {
-            return java.time.LocalDate.MIN;
-        }
-    }
-
-    private JPanel personnelActionCard(
-            String title,
-            String value,
-            String description,
-            String buttonText,
-            Runnable action) {
-
-        JPanel card = whiteCard();
-        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
-        card.setBorder(new EmptyBorder(17, 18, 17, 18));
-
-        JLabel name = new JLabel(title);
-        name.setFont(new Font("SansSerif", Font.BOLD, 15));
-        name.setForeground(NAVY);
-        name.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JLabel count = new JLabel(value);
-        count.setFont(new Font("SansSerif", Font.BOLD, 25));
-        count.setForeground(NAVY);
-        count.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JLabel desc = new JLabel(
-                "<html><div style='width:230px'>"
-                        + description + "</div></html>"
-        );
-        desc.setFont(new Font("SansSerif", Font.PLAIN, 12));
-        desc.setForeground(Color.GRAY);
-        desc.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JButton open = secondaryButton(buttonText);
-        open.setAlignmentX(Component.LEFT_ALIGNMENT);
-        open.addActionListener(e -> action.run());
-
-        card.add(name);
-        card.add(Box.createVerticalStrut(8));
-        card.add(count);
-        card.add(Box.createVerticalStrut(5));
-        card.add(desc);
-        card.add(Box.createVerticalGlue());
-        card.add(open);
-
-        return card;
-    }
->>>>>>> f77c48cfa120119a427e1dde3cce8464f088e186
 
     private void personnelLogin() {
         JTextField username = textField(16);
@@ -1847,7 +1609,9 @@ private String currentStudentID = "";
             model.setRowCount(0);
             String key = search.getText().trim().toLowerCase();
             List<Equipment> list = new ArrayList<>(equipmentManager.getAllEquipment());
-            list.sort(Comparator.comparing(Equipment::getEquipmentID));
+            SortingAlgorithms.insertionSort(
+                    list,
+                    Comparator.comparing(Equipment::getEquipmentID));
             for (Equipment eq : list) {
                 if (eq.getEquipmentID().toLowerCase().contains(key)
                         || eq.getName().toLowerCase().contains(key)) {
@@ -2016,7 +1780,9 @@ private String currentStudentID = "";
         Runnable refresh = () -> {
             model.setRowCount(0);
             List<BorrowRequest> requests = new ArrayList<>(borrowingManager.getAllRequests());
-            requests.sort(Comparator.comparing(BorrowRequest::getRequestID));
+            SortingAlgorithms.insertionSort(
+                    requests,
+                    Comparator.comparing(BorrowRequest::getRequestID));
             for (BorrowRequest request : requests) {
                 model.addRow(new Object[] {
                         request.getRequestID(), request.getStudentName(),
@@ -2338,7 +2104,9 @@ private String currentStudentID = "";
             String status = filter.getSelectedItem().toString();
 
             List<Transaction> list = new ArrayList<>(transactionManager.getAllTransactions());
-            list.sort(Comparator.comparing(Transaction::getTransactionID));
+            SortingAlgorithms.insertionSort(
+                    list,
+                    Comparator.comparing(Transaction::getTransactionID));
 
             for (Transaction transaction : list) {
                 BorrowRequest request = transaction.getRequest();
