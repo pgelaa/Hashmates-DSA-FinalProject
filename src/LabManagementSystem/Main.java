@@ -1,5 +1,5 @@
 package LabManagementSystem;
-
+ 
 import java.awt.*;
 import java.awt.geom.*;
 import java.util.*;
@@ -20,7 +20,7 @@ public class Main extends JFrame {
 
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel mainPanel = new JPanel(cardLayout);
-
+ 
     private final Color NAVY = new Color(43, 62, 86);
     private final Color BLUE = new Color(126, 153, 184);
     private final Color PALE_BLUE = new Color(194, 222, 233);
